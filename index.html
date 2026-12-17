@@ -249,34 +249,25 @@
       transform: translateY(0);
     }
 
-    .page-title {
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      padding-bottom: 20px;
-      border-bottom: 2px solid var(--green);
-      margin-bottom: 36px;
-    }
-
-    /* Identity Split Layout (No border/box) */
+    /* Identity Split Layout (No border/box, vertically centered) */
     .identity-layout {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 48px;
-      min-height: 360px;
+      justify-content: center;
+      gap: 64px;
+      min-height: calc(100vh - var(--header-h) - 136px);
     }
 
     .identity-text {
       flex: 1;
-      max-width: 640px;
-      font-size: 18px;
-      line-height: 1.75;
+      max-width: 680px;
+      font-size: 21px;
+      line-height: 1.8;
     }
 
     .identity-text p {
-      margin-bottom: 20px;
-      min-height: 1.75em;
+      margin-bottom: 22px;
+      min-height: 1.8em;
     }
 
     .identity-text p:last-child {
@@ -288,11 +279,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 240px;
+      width: 260px;
     }
 
     .identity-logo {
-      max-width: 170px;
+      max-width: 210px;
       width: 100%;
       height: auto;
       object-fit: contain;
@@ -321,19 +312,23 @@
       height: clamp(280px, 46vh, 520px);
       object-fit: cover;
       object-position: center bottom;
+      transform: scale(1.06) translateX(-1.5%);
+      transform-origin: center bottom;
       display: block;
     }
 
     .academy-text {
-      max-width: 1080px;
+      max-width: 920px;
       margin: 0 auto;
+      padding: 12px 16px 24px;
       text-align: center;
-      font-size: 16px;
-      line-height: 1.65;
+      font-size: 19px;
+      line-height: 1.75;
     }
 
     .academy-text p {
-      margin-bottom: 14px;
+      margin-bottom: 18px;
+      min-height: 1.75em;
     }
 
     .academy-text p:last-child {
@@ -388,9 +383,26 @@
         padding: 40px 20px 64px;
       }
 
-      .page-title {
-        font-size: 26px;
-        margin-bottom: 28px;
+      .identity-layout {
+        flex-direction: column-reverse;
+        align-items: center;
+        text-align: center;
+        gap: 32px;
+        min-height: auto;
+      }
+
+      .identity-logo-wrap {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .identity-logo {
+        max-width: 150px;
+      }
+
+      .identity-text {
+        font-size: 17px;
+        line-height: 1.75;
       }
 
       .identity-layout {
@@ -422,11 +434,8 @@
       }
 
       .academy-text {
-        font-size: 15px;
-      }
-
-      .academy-text {
         font-size: 16px;
+        line-height: 1.7;
       }
 
       .contact-grid {
@@ -450,7 +459,6 @@
       <nav class="desktop-nav" aria-label="Κύρια πλοήγηση">
         <button type="button" class="nav-link active" data-page="taytotita">Ταυτότητα</button>
         <button type="button" class="nav-link" data-page="akadimia">Ακαδημία</button>
-        <button type="button" class="nav-link" data-page="axiologiseis">Αξιολογήσεις</button>
         <button type="button" class="nav-link" data-page="epikoinonia">Επικοινωνία</button>
       </nav>
 
@@ -470,14 +478,12 @@
   <nav class="mobile-menu" id="mobileMenu" aria-label="Μενού κινητού">
     <button type="button" class="mobile-nav-link active" data-page="taytotita">Ταυτότητα</button>
     <button type="button" class="mobile-nav-link" data-page="akadimia">Ακαδημία</button>
-    <button type="button" class="mobile-nav-link" data-page="axiologiseis">Αξιολογήσεις</button>
     <button type="button" class="mobile-nav-link" data-page="epikoinonia">Επικοινωνία</button>
   </nav>
 
   <!-- Main Content -->
   <main>
     <section class="page active visible" id="page-taytotita">
-      <h1 class="page-title">Ταυτότητα</h1>
       <div class="identity-layout">
         <div class="identity-text" id="typewriterContainer">
           <p id="tw-p1"></p>
@@ -493,18 +499,13 @@
       <div class="academy-banner-wrap">
         <img src="shoot1.jpg" alt="Shooters Football Academy" class="academy-banner">
       </div>
-      <div class="academy-text">
-        <p>Στη Shooters Academy επιδιώκουμε να δίνουμε χώρο και ευκαιρίες σε κάθε παιδί που θέλει να έρθει σε επαφή με το ποδόσφαιρο. Γι' αυτό λειτουργούμε τμήματα για όλες τις ηλικίες, ανοιχτά τόσο για αγόρια όσο και για κορίτσια.</p>
-        <p>Πρόθεσή μας είναι κάθε ηλικιακή κατηγορία να ακολουθεί ρυθμό και ασκήσεις προσαρμοσμένες στις ανάγκες της — από τα πρώτα βήματα και την εξοικείωση με την μπάλα, μέχρι τη σταδιακή κατανόηση του ομαδικού παιχνιδιού. Με αυτόν τον τρόπο, φροντίζουμε ώστε κάθε αθλητής και αθλήτρια να βρίσκει το δικό του περιβάλλον, να συμμετέχει ενεργά και να εξελίσσεται χωρίς πίεση.</p>
+      <div class="academy-text" id="academyTypewriter">
+        <p id="ac-tw-p1"></p>
+        <p id="ac-tw-p2"></p>
       </div>
     </section>
 
-    <section class="page" id="page-axiologiseis">
-      <h1 class="page-title">Αξιολογήσεις</h1>
-    </section>
-
     <section class="page" id="page-epikoinonia">
-      <h1 class="page-title">Επικοινωνία</h1>
       <div class="contact-grid">
         <div class="contact-cell">
           <div class="contact-label">Τηλέφωνο</div>
@@ -534,6 +535,7 @@
       const navButtons = document.querySelectorAll('[data-page]');
       let transitionTimer = null;
       let typewriterStarted = false;
+      let academyTypewriterStarted = false;
 
       // Show splash screen on every load/refresh, then fade out after 3.5 seconds
       if (splashScreen) {
@@ -590,6 +592,40 @@
           setTimeout(() => {
             typeText(p2El, text2, 0);
           }, 320);
+        });
+      }
+
+      /**
+       * Types the Academy paragraphs letter by letter like a typewriter.
+       */
+      function startAcademyTypewriter() {
+        if (academyTypewriterStarted) return;
+        academyTypewriterStarted = true;
+
+        const p1El = document.getElementById('ac-tw-p1');
+        const p2El = document.getElementById('ac-tw-p2');
+        if (!p1El || !p2El) return;
+
+        const text1 =
+          'Στη Shooters Academy επιδιώκουμε να δίνουμε χώρο και ευκαιρίες σε κάθε παιδί που θέλει να έρθει σε επαφή με το ποδόσφαιρο. Γι\' αυτό λειτουργούμε τμήματα για όλες τις ηλικίες, ανοιχτά τόσο για αγόρια όσο και για κορίτσια.';
+        const text2 =
+          'Πρόθεσή μας είναι κάθε ηλικιακή κατηγορία να ακολουθεί ρυθμό και ασκήσεις προσαρμοσμένες στις ανάγκες της — από τα πρώτα βήματα και την εξοικείωση με την μπάλα, μέχρι τη σταδιακή κατανόηση του ομαδικού παιχνιδιού. Με αυτόν τον τρόπο, φροντίζουμε ώστε κάθε αθλητής και αθλήτρια να βρίσκει το δικό του περιβάλλον, να συμμετέχει ενεργά και να εξελίσσεται χωρίς πίεση.';
+
+        const speed = 18;
+
+        function typeText(el, text, index, onDone) {
+          if (index < text.length) {
+            el.textContent += text.charAt(index);
+            setTimeout(() => typeText(el, text, index + 1, onDone), speed);
+          } else if (onDone) {
+            onDone();
+          }
+        }
+
+        typeText(p1El, text1, 0, () => {
+          setTimeout(() => {
+            typeText(p2El, text2, 0);
+          }, 260);
         });
       }
 
@@ -660,12 +696,20 @@
             requestAnimationFrame(() => {
               requestAnimationFrame(() => {
                 nextPage.classList.add('visible');
+                if (targetId === 'akadimia') {
+                  startAcademyTypewriter();
+                }
               });
             });
           }, 200);
         } else {
           nextPage.classList.add('active');
-          requestAnimationFrame(() => nextPage.classList.add('visible'));
+          requestAnimationFrame(() => {
+            nextPage.classList.add('visible');
+            if (targetId === 'akadimia') {
+              startAcademyTypewriter();
+            }
+          });
         }
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
