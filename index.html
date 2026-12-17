@@ -300,6 +300,10 @@
     }
 
     /* Academy Full-Width Banner & Centered Text */
+    #page-akadimia {
+      padding-top: 0;
+    }
+
     .academy-banner-wrap {
       width: 100vw;
       position: relative;
@@ -307,28 +311,29 @@
       right: 50%;
       margin-left: -50vw;
       margin-right: -50vw;
-      margin-bottom: 44px;
+      margin-bottom: 32px;
       overflow: hidden;
       background-color: var(--cream-dark);
     }
 
     .academy-banner {
       width: 100%;
-      height: clamp(220px, 42vw, 480px);
+      height: clamp(280px, 46vh, 520px);
       object-fit: cover;
+      object-position: center bottom;
       display: block;
     }
 
     .academy-text {
-      max-width: 780px;
+      max-width: 1080px;
       margin: 0 auto;
       text-align: center;
-      font-size: 18px;
-      line-height: 1.75;
+      font-size: 16px;
+      line-height: 1.65;
     }
 
     .academy-text p {
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
     .academy-text p:last-child {
@@ -409,7 +414,15 @@
       }
 
       .academy-banner-wrap {
-        margin-bottom: 32px;
+        margin-bottom: 24px;
+      }
+
+      .academy-banner {
+        height: clamp(220px, 48vw, 340px);
+      }
+
+      .academy-text {
+        font-size: 15px;
       }
 
       .academy-text {
@@ -477,7 +490,6 @@
     </section>
 
     <section class="page" id="page-akadimia">
-      <h1 class="page-title">Ακαδημία</h1>
       <div class="academy-banner-wrap">
         <img src="shoot1.jpg" alt="Shooters Football Academy" class="academy-banner">
       </div>
