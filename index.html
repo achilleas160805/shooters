@@ -250,12 +250,52 @@
     }
 
     /* Identity Split Layout (No border/box, vertically centered) */
+    #page-taytotita {
+      position: relative;
+      max-width: none;
+      width: 100%;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .identity-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('shoot2.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transform: scale(1);
+      z-index: 0;
+      will-change: transform;
+    }
+
+    .identity-bg.zoom-active {
+      animation: gentleZoom 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes gentleZoom {
+      0% {
+        transform: scale(1);
+      }
+      100% {
+        transform: scale(1.08);
+      }
+    }
+
     .identity-layout {
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 64px;
-      min-height: calc(100vh - var(--header-h) - 136px);
+      min-height: calc(100vh - var(--header-h));
     }
 
     .identity-text {
@@ -366,6 +406,32 @@
 
     .contact-value a:hover {
       text-decoration: underline;
+    }
+
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 4px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--green);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .social-link:hover {
+      opacity: 0.7;
+      transform: translateY(-1px);
+    }
+
+    .social-link svg {
+      width: 24px;
+      height: 24px;
+      display: block;
     }
 
     /* Responsive Breakpoint (<= 900px) */
@@ -484,6 +550,7 @@
   <!-- Main Content -->
   <main>
     <section class="page active visible" id="page-taytotita">
+      <div class="identity-bg" id="identityBg" aria-hidden="true"></div>
       <div class="identity-layout">
         <div class="identity-text" id="typewriterContainer">
           <p id="tw-p1"></p>
@@ -520,8 +587,26 @@
           <div class="contact-value">—</div>
         </div>
         <div class="contact-cell">
-          <div class="contact-label">Ώρες λειτουργίας</div>
-          <div class="contact-value">—</div>
+          <div class="contact-label">Social Media</div>
+          <div class="social-links">
+            <a href="https://www.instagram.com/shooters_academy/?hl=el" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="https://www.tiktok.com/@shooters.academy2013" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+              </svg>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=100045363672439&locale=el_GR" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -590,7 +675,12 @@
 
         typeText(p1El, text1, 0, () => {
           setTimeout(() => {
-            typeText(p2El, text2, 0);
+            typeText(p2El, text2, 0, () => {
+              const identityBg = document.getElementById('identityBg');
+              if (identityBg) {
+                identityBg.classList.add('zoom-active');
+              }
+            });
           }, 320);
         });
       }
