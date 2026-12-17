@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shooters Football Academy</title>
+  <!-- Google Font: Play (only 400 and 700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F5F1E8;
+      --cream-dark: #EBE5D8;
+      --green: #183326;
+      --border: #CFC8B8;
+      --header-h: 72px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--cream);
+      color: var(--green);
+      font-family: 'Play', sans-serif;
+      font-weight: 400;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: 'Play', sans-serif;
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    /* Fixed Header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--header-h);
+      background-color: var(--cream);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      padding: 6px 0;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.25s ease, opacity 0.25s ease;
+    }
+
+    .nav-link:hover {
+      opacity: 0.7;
+    }
+
+    .nav-link.active {
+      font-weight: 700;
+      border-bottom-color: var(--green);
+    }
+
+    .header-phone {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      padding: 8px 14px;
+      border: 1px solid var(--green);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .header-phone:hover {
+      background-color: var(--green);
+      color: var(--cream);
+    }
+
+    /* Mobile Burger Button (3 lines) */
+    .burger {
+      display: none;
+      width: 36px;
+      height: 36px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+    }
+
+    .burger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background-color: var(--green);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      transform-origin: center;
+      will-change: transform, opacity;
+    }
+
+    .burger.open span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    .burger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .burger.open span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* Full-Screen Mobile Drawer */
+    .mobile-menu {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      width: 100%;
+      height: calc(100vh - var(--header-h));
+      background-color: var(--cream);
+      display: flex;
+      flex-direction: column;
+      padding: 32px 24px;
+      gap: 0;
+      z-index: 90;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s ease;
+      border-top: 1px solid var(--border);
+      will-change: opacity, transform;
+    }
+
+    .mobile-menu.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .mobile-nav-link {
+      font-size: 20px;
+      font-weight: 400;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      transition: opacity 0.2s ease, padding-left 0.2s ease;
+    }
+
+    .mobile-nav-link.active {
+      font-weight: 700;
+      padding-left: 8px;
+    }
+
+    /* Main Content & Page Transitions */
+    main {
+      padding-top: var(--header-h);
+      min-height: 100vh;
+    }
+
+    .page {
+      display: none;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      will-change: opacity, transform;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .page.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 36px;
+    }
+
+    /* Clean Empty Placeholder Frame */
+    .empty-canvas {
+      width: 100%;
+      min-height: 460px;
+      background-color: var(--cream-dark);
+      border: 1px solid var(--border);
+    }
+
+    /* Contact 2x2 Grid (No Contact Form) */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+    }
+
+    .contact-cell {
+      padding: 32px 28px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background-color: var(--cream-dark);
+    }
+
+    .contact-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      opacity: 0.75;
+    }
+
+    .contact-value {
+      font-size: 18px;
+      font-weight: 400;
+    }
+
+    /* Responsive (< 900px) */
+    @media (max-width: 900px) {
+      .desktop-nav,
+      .header-phone {
+        display: none;
+      }
+
+      .burger {
+        display: flex;
+      }
+
+      .page {
+        padding: 40px 20px 64px;
+      }
+
+      .page-title {
+        font-size: 26px;
+        margin-bottom: 28px;
+      }
+
+      .empty-canvas {
+        min-height: 360px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#taytotita" class="brand" data-page="taytotita">Shooters Football Academy</a>
+
+      <nav class="desktop-nav" aria-label="Κύρια πλοήγηση">
+        <button class="nav-link active" data-page="taytotita">Ταυτότητα</button>
+        <button class="nav-link" data-page="akadimia">Ακαδημία</button>
+        <button class="nav-link" data-page="summer-camp">Summer Camp</button>
+        <button class="nav-link" data-page="parti-ekdromes">Πάρτι - Εκδρομές</button>
+        <button class="nav-link" data-page="epikoinonia">Επικοινωνία</button>
+      </nav>
+
+      <!-- Phone number occurrence #1 (Desktop Header) -->
+      <a href="tel:+302310000000" class="header-phone">2310 000 000</a>
+
+      <button class="burger" id="burgerBtn" aria-label="Μενού" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Μενού κινητού">
+    <button class="mobile-nav-link active" data-page="taytotita">Ταυτότητα</button>
+    <button class="mobile-nav-link" data-page="akadimia">Ακαδημία</button>
+    <button class="mobile-nav-link" data-page="summer-camp">Summer Camp</button>
+    <button class="mobile-nav-link" data-page="parti-ekdromes">Πάρτι - Εκδρομές</button>
+    <button class="mobile-nav-link" data-page="epikoinonia">Επικοινωνία</button>
+  </nav>
+
+  <!-- Main Pages -->
+  <main>
+    <section class="page active visible" id="page-taytotita">
+      <h1 class="page-title">Ταυτότητα</h1>
+      <div class="empty-canvas"></div>
+    </section>
+
+    <section class="page" id="page-akadimia">
+      <h1 class="page-title">Ακαδημία</h1>
+      <div class="empty-canvas"></div>
+    </section>
+
+    <section class="page" id="page-summer-camp">
+      <h1 class="page-title">Summer Camp</h1>
+      <div class="empty-canvas"></div>
+    </section>
+
+    <section class="page" id="page-parti-ekdromes">
+      <h1 class="page-title">Πάρτι - Εκδρομές</h1>
+      <div class="empty-canvas"></div>
+    </section>
+
+    <section class="page" id="page-epikoinonia">
+      <h1 class="page-title">Επικοινωνία</h1>
+      <div class="contact-grid">
+        <!-- Phone number occurrence #2 (Contact Page) -->
+        <div class="contact-cell">
+          <div class="contact-label">Τηλέφωνο</div>
+          <div class="contact-value"><a href="tel:+302310000000">2310 000 000</a></div>
+        </div>
+        <div class="contact-cell">
+          <div class="contact-label">Email</div>
+          <div class="contact-value"><a href="mailto:info@shootersacademy.gr">info@shootersacademy.gr</a></div>
+        </div>
+        <div class="contact-cell">
+          <div class="contact-label">Διεύθυνση</div>
+          <div class="contact-value">—</div>
+        </div>
+        <div class="contact-cell">
+          <div class="contact-label">Ώρες λειτουργίας</div>
+          <div class="contact-value">—</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const navButtons = document.querySelectorAll('[data-page]');
+      const burgerBtn = document.getElementById('burgerBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      /**
+       * Closes the mobile navigation drawer and restores body scrolling.
+       */
+      function closeMobileMenu() {
+        burgerBtn.classList.remove('open');
+        burgerBtn.setAttribute('aria-expanded', 'false');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      /**
+       * Toggles the mobile navigation drawer open or closed.
+       */
+      function toggleMobileMenu() {
+        const isOpen = mobileMenu.classList.toggle('open');
+        burgerBtn.classList.toggle('open', isOpen);
+        burgerBtn.setAttribute('aria-expanded', String(isOpen));
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      }
+
+      /**
+       * Transitions smoothly between page sections using opacity and translateY.
+       * @param {string} targetId - The page identifier without the 'page-' prefix.
+       */
+      function switchPage(targetId) {
+        try {
+          const nextPage = document.getElementById('page-' + targetId);
+          if (!nextPage) return;
+
+          navButtons.forEach((btn) => {
+            if (btn.classList.contains('nav-link') || btn.classList.contains('mobile-nav-link')) {
+              btn.classList.toggle('active', btn.dataset.page === targetId);
+            }
+          });
+
+          const currentPage = document.querySelector('.page.active');
+          if (currentPage === nextPage) {
+            closeMobileMenu();
+            return;
+          }
+
+          if (currentPage) {
+            currentPage.classList.remove('visible');
+            setTimeout(() => {
+              currentPage.classList.remove('active');
+              nextPage.classList.add('active');
+              requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                  nextPage.classList.add('visible');
+                });
+              });
+            }, 200);
+          } else {
+            nextPage.classList.add('active');
+            requestAnimationFrame(() => nextPage.classList.add('visible'));
+          }
+
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          closeMobileMenu();
+        } catch (err) {
+          console.error('Page navigation error:', err);
+        }
+      }
+
+      burgerBtn.addEventListener('click', toggleMobileMenu);
+
+      navButtons.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          switchPage(btn.dataset.page);
+        });
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 900) {
+          closeMobileMenu();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
