@@ -86,7 +86,8 @@
       width: 100%;
       height: var(--header-h);
       background-color: var(--cream);
-      border-bottom: 1px solid var(--border);
+      border-top: 3px solid var(--green);
+      border-bottom: 1px solid var(--green);
       z-index: 100;
     }
 
@@ -131,7 +132,7 @@
 
     .nav-link.active {
       font-weight: 700;
-      border-bottom-color: var(--green);
+      border-bottom: 2px solid var(--green);
     }
 
     .header-phone {
@@ -140,13 +141,15 @@
       letter-spacing: 0.04em;
       white-space: nowrap;
       padding: 8px 14px;
+      background-color: var(--green);
+      color: var(--cream);
       border: 1px solid var(--green);
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .header-phone:hover {
-      background-color: var(--green);
-      color: var(--cream);
+      background-color: transparent;
+      color: var(--green);
     }
 
     /* Flat 3-line CSS Burger Menu (Mobile) */
@@ -251,7 +254,7 @@
       font-weight: 700;
       letter-spacing: 0.03em;
       padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px solid var(--green);
       margin-bottom: 36px;
     }
 
@@ -296,11 +299,47 @@
       display: block;
     }
 
+    /* Academy Full-Width Banner & Centered Text */
+    .academy-banner-wrap {
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      margin-bottom: 44px;
+      overflow: hidden;
+      background-color: var(--cream-dark);
+    }
+
+    .academy-banner {
+      width: 100%;
+      height: clamp(220px, 42vw, 480px);
+      object-fit: cover;
+      display: block;
+    }
+
+    .academy-text {
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    .academy-text p {
+      margin-bottom: 20px;
+    }
+
+    .academy-text p:last-child {
+      margin-bottom: 0;
+    }
+
     /* 2x2 Flat Contact Grid (No Contact Form) */
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      border-top: 1px solid var(--border);
+      border-top: 2px solid var(--green);
       border-left: 1px solid var(--border);
     }
 
@@ -317,7 +356,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-bottom: 10px;
-      opacity: 0.75;
+      color: var(--green);
     }
 
     .contact-value {
@@ -369,6 +408,14 @@
         font-size: 16px;
       }
 
+      .academy-banner-wrap {
+        margin-bottom: 32px;
+      }
+
+      .academy-text {
+        font-size: 16px;
+      }
+
       .contact-grid {
         grid-template-columns: 1fr;
       }
@@ -390,6 +437,7 @@
       <nav class="desktop-nav" aria-label="Κύρια πλοήγηση">
         <button type="button" class="nav-link active" data-page="taytotita">Ταυτότητα</button>
         <button type="button" class="nav-link" data-page="akadimia">Ακαδημία</button>
+        <button type="button" class="nav-link" data-page="axiologiseis">Αξιολογήσεις</button>
         <button type="button" class="nav-link" data-page="epikoinonia">Επικοινωνία</button>
       </nav>
 
@@ -409,6 +457,7 @@
   <nav class="mobile-menu" id="mobileMenu" aria-label="Μενού κινητού">
     <button type="button" class="mobile-nav-link active" data-page="taytotita">Ταυτότητα</button>
     <button type="button" class="mobile-nav-link" data-page="akadimia">Ακαδημία</button>
+    <button type="button" class="mobile-nav-link" data-page="axiologiseis">Αξιολογήσεις</button>
     <button type="button" class="mobile-nav-link" data-page="epikoinonia">Επικοινωνία</button>
   </nav>
 
@@ -429,6 +478,17 @@
 
     <section class="page" id="page-akadimia">
       <h1 class="page-title">Ακαδημία</h1>
+      <div class="academy-banner-wrap">
+        <img src="shoot1.jpg" alt="Shooters Football Academy" class="academy-banner">
+      </div>
+      <div class="academy-text">
+        <p>Στη Shooters Academy επιδιώκουμε να δίνουμε χώρο και ευκαιρίες σε κάθε παιδί που θέλει να έρθει σε επαφή με το ποδόσφαιρο. Γι' αυτό λειτουργούμε τμήματα για όλες τις ηλικίες, ανοιχτά τόσο για αγόρια όσο και για κορίτσια.</p>
+        <p>Πρόθεσή μας είναι κάθε ηλικιακή κατηγορία να ακολουθεί ρυθμό και ασκήσεις προσαρμοσμένες στις ανάγκες της — από τα πρώτα βήματα και την εξοικείωση με την μπάλα, μέχρι τη σταδιακή κατανόηση του ομαδικού παιχνιδιού. Με αυτόν τον τρόπο, φροντίζουμε ώστε κάθε αθλητής και αθλήτρια να βρίσκει το δικό του περιβάλλον, να συμμετέχει ενεργά και να εξελίσσεται χωρίς πίεση.</p>
+      </div>
+    </section>
+
+    <section class="page" id="page-axiologiseis">
+      <h1 class="page-title">Αξιολογήσεις</h1>
     </section>
 
     <section class="page" id="page-epikoinonia">
@@ -461,34 +521,35 @@
       const mobileMenu = document.getElementById('mobileMenu');
       const navButtons = document.querySelectorAll('[data-page]');
       let transitionTimer = null;
+      let typewriterStarted = false;
 
-      // Show splash screen once per session, then fade out after 3.5 seconds
-      if (splashScreen && !sessionStorage.getItem('splashShown')) {
-        sessionStorage.setItem('splashShown', 'true');
+      // Show splash screen on every load/refresh, then fade out after 3.5 seconds
+      if (splashScreen) {
         document.body.style.overflow = 'hidden';
-        window.addEventListener('load', () => {
+        const hideSplash = () => {
           setTimeout(() => {
             splashScreen.classList.add('fade-out');
-            splashScreen.addEventListener(
-              'transitionend',
-              () => {
-                document.body.style.overflow = '';
-                splashScreen.remove();
-                startTypewriter();
-              },
-              { once: true }
-            );
+            const finish = () => {
+              document.body.style.overflow = '';
+              if (splashScreen.parentNode) splashScreen.remove();
+              startTypewriter();
+            };
+            splashScreen.addEventListener('transitionend', finish, { once: true });
+            setTimeout(finish, 950);
           }, 3500);
-        });
+        };
+        if (document.readyState === 'complete') {
+          hideSplash();
+        } else {
+          window.addEventListener('load', hideSplash, { once: true });
+        }
       } else {
-        if (splashScreen) splashScreen.remove();
         startTypewriter();
       }
 
       /**
        * Types the Identity paragraphs letter by letter like a typewriter.
        */
-      let typewriterStarted = false;
       function startTypewriter() {
         if (typewriterStarted) return;
         typewriterStarted = true;
@@ -518,6 +579,31 @@
             typeText(p2El, text2, 0);
           }, 320);
         });
+      }
+
+      // Show splash screen on every load/refresh, then fade out after 3.5 seconds
+      if (splashScreen) {
+        document.body.style.overflow = 'hidden';
+        const hideSplash = () => {
+          splashScreen.classList.add('fade-out');
+          const finish = () => {
+            document.body.style.overflow = '';
+            if (splashScreen.parentNode) splashScreen.remove();
+            startTypewriter();
+          };
+          splashScreen.addEventListener('transitionend', finish, { once: true });
+          setTimeout(finish, 900); // Safety fallback
+        };
+
+        if (document.readyState === 'complete') {
+          setTimeout(hideSplash, 3500);
+        } else {
+          window.addEventListener('load', () => {
+            setTimeout(hideSplash, 3500);
+          }, { once: true });
+        }
+      } else {
+        startTypewriter();
       }
 
       function closeMobileMenu() {
