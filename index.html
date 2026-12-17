@@ -103,11 +103,21 @@
     }
 
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       font-size: 16px;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       white-space: nowrap;
+    }
+
+    .brand-logo {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      display: block;
     }
 
     .desktop-nav {
@@ -300,12 +310,14 @@
 
     .identity-text {
       flex: 1;
-      max-width: 680px;
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
       font-size: 21px;
       font-weight: 700;
-      line-height: 1.8;
       color: #FFFFFF;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+      line-height: 1.8;
     }
 
     .identity-text p {
@@ -315,22 +327,6 @@
 
     .identity-text p:last-child {
       margin-bottom: 0;
-    }
-
-    .identity-logo-wrap {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 260px;
-    }
-
-    .identity-logo {
-      max-width: 210px;
-      width: 100%;
-      height: auto;
-      object-fit: contain;
-      display: block;
     }
 
     /* Academy Full-Width Banner & Centered Text */
@@ -475,23 +471,17 @@
       }
 
       .identity-layout {
-        flex-direction: column-reverse;
-        align-items: flex-start;
-        gap: 32px;
-        min-height: auto;
-      }
-
-      .identity-logo-wrap {
-        width: 100%;
+        flex-direction: column;
+        align-items: center;
         justify-content: center;
-      }
-
-      .identity-logo {
-        max-width: 140px;
+        text-align: center;
+        gap: 24px;
+        min-height: calc(100vh - var(--header-h));
       }
 
       .identity-text {
-        font-size: 16px;
+        font-size: 17px;
+        line-height: 1.75;
       }
 
       .academy-banner-wrap {
@@ -523,7 +513,10 @@
   <!-- Header -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="#taytotita" class="brand" data-page="taytotita">Shooters Football Academy</a>
+      <a href="#taytotita" class="brand" data-page="taytotita">
+        <img src="shooterslogo.png" alt="Shooters Football Academy" class="brand-logo">
+        <span>Shooters Football Academy</span>
+      </a>
 
       <nav class="desktop-nav" aria-label="Κύρια πλοήγηση">
         <button type="button" class="nav-link active" data-page="taytotita">Ταυτότητα</button>
@@ -558,9 +551,6 @@
         <div class="identity-text" id="typewriterContainer">
           <p id="tw-p1"></p>
           <p id="tw-p2"></p>
-        </div>
-        <div class="identity-logo-wrap">
-          <img src="shooterslogo.png" alt="Shooters Football Academy" class="identity-logo">
         </div>
       </div>
     </section>
