@@ -619,16 +619,6 @@
       position: relative;
     }
 
-    .identity-text::before {
-      content: "";
-      display: block;
-      width: 120px;
-      height: 2px;
-      margin: 0 auto 28px;
-      background-color: #FFFFFF;
-      box-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
-    }
-
     .identity-text p {
       margin-bottom: 22px;
       min-height: 1.8em;
@@ -836,6 +826,115 @@
     /* Fix: hover must win over the visible transform once revealed */
     .page.visible .enjoykids-list li:hover {
       transform: translate3d(0, -2px, 0);
+    }
+
+    /* ============================================================
+       ENJOYKIDS BACKGROUNDS (summer-camp, paidika-parti, sxolikes-ekdromes)
+       Full-bleed image + soft vignette + white text
+       ============================================================ */
+    #page-summer-camp,
+    #page-paidika-parti,
+    #page-sxolikes-ekdromes {
+      position: relative;
+      max-width: none;
+      width: 100%;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .enjoykids-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: 0;
+      transform: scale(1.04) translateZ(0);
+      -webkit-transform: scale(1.04) translateZ(0);
+      transform-origin: center center;
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .enjoykids-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.5) 100%);
+      pointer-events: none;
+    }
+
+    #page-summer-camp .enjoykids-bg {
+      background-image: url('shoot4.jpg');
+    }
+
+    #page-paidika-parti .enjoykids-bg {
+      background-image: url('shoot5.jpg');
+    }
+
+    #page-sxolikes-ekdromes .enjoykids-bg {
+      background-image: url('shoot3.jpg');
+    }
+
+    /* Wrap the existing content so it sits above the background */
+    .enjoykids-layout {
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+      min-height: calc(100vh - var(--header-h));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* White text over the background */
+    #page-summer-camp .enjoykids-content,
+    #page-paidika-parti .enjoykids-content,
+    #page-sxolikes-ekdromes .enjoykids-content {
+      color: #FFFFFF;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Subtitle stays white, underline white */
+    #page-paidika-parti .enjoykids-subtitle,
+    #page-sxolikes-ekdromes .enjoykids-subtitle {
+      color: #FFFFFF;
+    }
+
+    #page-paidika-parti .enjoykids-subtitle::after,
+    #page-sxolikes-ekdromes .enjoykids-subtitle::after {
+      background-color: #FFFFFF;
+    }
+
+    /* List items: semi-transparent dark glass so white text stays readable */
+    #page-paidika-parti .enjoykids-list,
+    #page-sxolikes-ekdromes .enjoykids-list {
+      border-top-color: rgba(255, 255, 255, 0.35);
+    }
+
+    #page-paidika-parti .enjoykids-list li,
+    #page-sxolikes-ekdromes .enjoykids-list li {
+      background-color: rgba(24, 51, 38, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-bottom-color: rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+    }
+
+    #page-paidika-parti .enjoykids-list li::before,
+    #page-sxolikes-ekdromes .enjoykids-list li::before {
+      background-color: #FFFFFF;
+    }
+
+    #page-paidika-parti .enjoykids-list li:hover,
+    #page-sxolikes-ekdromes .enjoykids-list li:hover {
+      background-color: rgba(24, 51, 38, 0.72);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
     }
 
     /* 3-Column Flat Contact Grid */
@@ -1091,11 +1190,6 @@
         line-height: 1.75;
       }
 
-      .identity-text::before {
-        width: 80px;
-        margin-bottom: 22px;
-      }
-
       .academy-banner-wrap {
         margin-bottom: 24px;
       }
@@ -1118,6 +1212,10 @@
       .enjoykids-list li {
         font-size: 15px;
         padding: 12px 14px;
+      }
+
+      .enjoykids-layout {
+        padding: 40px 20px 104px;
       }
 
       .contact-grid {
@@ -1274,42 +1372,51 @@
 
     <!-- Enjoykids: Summer camp -->
     <section class="page" id="page-summer-camp">
-      <div class="enjoykids-content">
-        <p>Ένα μοναδικό καλοκαιρινό πρόγραμμα σχεδιασμένο για παιδιά ηλικίας 4-14 ετών, που προσφέρει έναν ιδανικό συνδυασμό αθλητικών, εκπαιδευτικών και δημιουργικών δραστηριοτήτων. Στόχος μας είναι να χαρίσουμε στα παιδιά ένα καλοκαίρι γεμάτο δράση, γνώση και χαρά, μέσα από ένα ασφαλές και οργανωμένο περιβάλλον, όπου μπορούν να εξερευνήσουν τα ταλέντα τους, να αναπτύξουν νέες δεξιότητες και να δημιουργήσουν δυνατές φιλίες.</p>
-        <p>Με εξειδικευμένους εκπαιδευτές, σύγχρονες εγκαταστάσεις και ένα πλούσιο πρόγραμμα που περιλαμβάνει αθλήματα, παιχνίδια, τέχνες, επιστημονικά πειράματα και ψυχαγωγικές δραστηριότητες, το Enjoykids εγγυάται μια εμπειρία που θα μείνει αξέχαστη σε κάθε παιδί! Δώσε στο παιδί σου την ευκαιρία να ζήσει ένα καλοκαίρι γεμάτο ενέργεια, χαμόγελα και αξέχαστες στιγμές. Κλείσε θέση τώρα και ετοιμαστείτε για ένα καλοκαίρι γεμάτο περιπέτεια. Μια εμπειρία που θα θυμούνται για πάντα!</p>
+      <div class="enjoykids-bg" aria-hidden="true"></div>
+      <div class="enjoykids-layout">
+        <div class="enjoykids-content">
+          <p>Ένα μοναδικό καλοκαιρινό πρόγραμμα σχεδιασμένο για παιδιά ηλικίας 4-14 ετών, που προσφέρει έναν ιδανικό συνδυασμό αθλητικών, εκπαιδευτικών και δημιουργικών δραστηριοτήτων. Στόχος μας είναι να χαρίσουμε στα παιδιά ένα καλοκαίρι γεμάτο δράση, γνώση και χαρά, μέσα από ένα ασφαλές και οργανωμένο περιβάλλον, όπου μπορούν να εξερευνήσουν τα ταλέντα τους, να αναπτύξουν νέες δεξιότητες και να δημιουργήσουν δυνατές φιλίες.</p>
+          <p>Με εξειδικευμένους εκπαιδευτές, σύγχρονες εγκαταστάσεις και ένα πλούσιο πρόγραμμα που περιλαμβάνει αθλήματα, παιχνίδια, τέχνες, επιστημονικά πειράματα και ψυχαγωγικές δραστηριότητες, το Enjoykids εγγυάται μια εμπειρία που θα μείνει αξέχαστη σε κάθε παιδί! Δώσε στο παιδί σου την ευκαιρία να ζήσει ένα καλοκαίρι γεμάτο ενέργεια, χαμόγελα και αξέχαστες στιγμές. Κλείσε θέση τώρα και ετοιμαστείτε για ένα καλοκαίρι γεμάτο περιπέτεια. Μια εμπειρία που θα θυμούνται για πάντα!</p>
+        </div>
       </div>
     </section>
 
     <!-- Enjoykids: Παιδικά πάρτι -->
     <section class="page" id="page-paidika-parti">
-      <div class="enjoykids-content">
-        <p>Ψάχνετε τον ιδανικό χώρο για να οργανώσετε το πιο αξέχαστο πάρτι για το παιδί σας; Στο EnjoyCamp, δημιουργούμε μοναδικές στιγμές γεμάτες παιχνίδι, διασκέδαση και δράση σε έναν ασφαλή και οργανωμένο χώρο, ιδανικό για κάθε περίσταση!</p>
-        <h3 class="enjoykids-subtitle">Τι προσφέρουμε;</h3>
-        <ul class="enjoykids-list">
-          <li>Τεράστιοι εξωτερικοί χώροι για παιχνίδι και ψυχαγωγία.</li>
-          <li>Αθλητικές δραστηριότητες &amp; κινητικά παιχνίδια που ξεσηκώνουν τα παιδιά!</li>
-          <li>Θεματικά parties για κάθε γούστο – από αθλητικά μέχρι διαδραστικά παιχνίδια ομαδικότητας!</li>
-          <li>Ομαδικές δραστηριότητες που ενισχύουν τη συνεργασία και τη φιλία.</li>
-          <li>Άρτια εκπαιδευμένο προσωπικό που φροντίζει για την ασφάλεια και τη διασκέδαση των παιδιών.</li>
-          <li>Διαμορφωμένα πακέτα για κάθε ανάγκη, ώστε το πάρτι να είναι ακριβώς όπως το φαντάζεστε!</li>
-        </ul>
-        <p>Στο EnjoyCamp, τα παιδιά ζουν μια μοναδική εμπειρία γεμάτη κίνηση, γέλιο και ατέλειωτη χαρά! Οργανώστε τώρα το πιο διασκεδαστικό πάρτι και χαρίστε στο παιδί σας και τους φίλους του μια μέρα που θα θυμούνται για πάντα! Κλείστε την ημερομηνία σας σήμερα και ετοιμαστείτε για το απόλυτο party.</p>
+      <div class="enjoykids-bg" aria-hidden="true"></div>
+      <div class="enjoykids-layout">
+        <div class="enjoykids-content">
+          <p>Ψάχνετε τον ιδανικό χώρο για να οργανώσετε το πιο αξέχαστο πάρτι για το παιδί σας; Στο EnjoyCamp, δημιουργούμε μοναδικές στιγμές γεμάτες παιχνίδι, διασκέδαση και δράση σε έναν ασφαλή και οργανωμένο χώρο, ιδανικό για κάθε περίσταση!</p>
+          <h3 class="enjoykids-subtitle">Τι προσφέρουμε;</h3>
+          <ul class="enjoykids-list">
+            <li>Τεράστιοι εξωτερικοί χώροι για παιχνίδι και ψυχαγωγία.</li>
+            <li>Αθλητικές δραστηριότητες &amp; κινητικά παιχνίδια που ξεσηκώνουν τα παιδιά!</li>
+            <li>Θεματικά parties για κάθε γούστο – από αθλητικά μέχρι διαδραστικά παιχνίδια ομαδικότητας!</li>
+            <li>Ομαδικές δραστηριότητες που ενισχύουν τη συνεργασία και τη φιλία.</li>
+            <li>Άρτια εκπαιδευμένο προσωπικό που φροντίζει για την ασφάλεια και τη διασκέδαση των παιδιών.</li>
+            <li>Διαμορφωμένα πακέτα για κάθε ανάγκη, ώστε το πάρτι να είναι ακριβώς όπως το φαντάζεστε!</li>
+          </ul>
+          <p>Στο EnjoyCamp, τα παιδιά ζουν μια μοναδική εμπειρία γεμάτη κίνηση, γέλιο και ατέλειωτη χαρά! Οργανώστε τώρα το πιο διασκεδαστικό πάρτι και χαρίστε στο παιδί σας και τους φίλους του μια μέρα που θα θυμούνται για πάντα! Κλείστε την ημερομηνία σας σήμερα και ετοιμαστείτε για το απόλυτο party.</p>
+        </div>
       </div>
     </section>
 
     <!-- Enjoykids: Σχολικές εκδρομές -->
     <section class="page" id="page-sxolikes-ekdromes">
-      <div class="enjoykids-content">
-        <p>Το Enjoykids είναι ο ιδανικός προορισμός για σχολικές εκδρομές που συνδυάζουν τη μάθηση, την κίνηση και τη διασκέδαση! Σχεδιασμένο για μαθητές όλων των ηλικιών, το πρόγραμμά μας προσφέρει ένα ασφαλές και συναρπαστικό περιβάλλον, όπου τα παιδιά μπορούν να συμμετάσχουν σε αθλητικές και ψυχαγωγικές δραστηριότητες, προσαρμοσμένες στις ανάγκες κάθε σχολικής ομάδας.</p>
-        <h3 class="enjoykids-subtitle">Τι προσφέρουμε;</h3>
-        <ul class="enjoykids-list">
-          <li><strong>Αθλητικές δραστηριότητες:</strong> Παιχνίδια ομαδικότητας, στίβος περιπέτειας, ομαδικά αθλήματα και διασκεδαστικές προπονήσεις.</li>
-          <li><strong>Περιβαλλοντικές και φυσικές δραστηριότητες:</strong> Εξερεύνηση της φύσης, κινητικά παιχνίδια και δραστηριότητες που ενισχύουν τη σωματική άσκηση.</li>
-          <li><strong>Ψυχαγωγία και δημιουργία:</strong> Θεματικά παιχνίδια, διαδραστικές δραστηριότητες, μουσική και ψυχαγωγικές προκλήσεις.</li>
-          <li><strong>Ομαδικότητα &amp; Κοινωνικοποίηση:</strong> Μέσα από ειδικά σχεδιασμένα προγράμματα, οι μαθητές ενισχύουν τη συνεργασία, την επικοινωνία και τη φιλία.</li>
-        </ul>
-        <p>Με εξειδικευμένους παιδαγωγούς και προπονητές, σύγχρονες εγκαταστάσεις και απόλυτη ασφάλεια, το Enjoykids.gr εγγυάται μια μοναδική σχολική εκδρομή, γεμάτη εμπειρίες που θα μείνουν αξέχαστες στους μαθητές!</p>
-        <p>Κλείστε τώρα την εκδρομή του σχολείου σας και χαρίστε στους μαθητές σας μια ξεχωριστή, γεμάτη δράση και γνώση ημέρα!</p>
+      <div class="enjoykids-bg" aria-hidden="true"></div>
+      <div class="enjoykids-layout">
+        <div class="enjoykids-content">
+          <p>Το Enjoykids είναι ο ιδανικός προορισμός για σχολικές εκδρομές που συνδυάζουν τη μάθηση, την κίνηση και τη διασκέδαση! Σχεδιασμένο για μαθητές όλων των ηλικιών, το πρόγραμμά μας προσφέρει ένα ασφαλές και συναρπαστικό περιβάλλον, όπου τα παιδιά μπορούν να συμμετάσχουν σε αθλητικές και ψυχαγωγικές δραστηριότητες, προσαρμοσμένες στις ανάγκες κάθε σχολικής ομάδας.</p>
+          <h3 class="enjoykids-subtitle">Τι προσφέρουμε;</h3>
+          <ul class="enjoykids-list">
+            <li><strong>Αθλητικές δραστηριότητες:</strong> Παιχνίδια ομαδικότητας, στίβος περιπέτειας, ομαδικά αθλήματα και διασκεδαστικές προπονήσεις.</li>
+            <li><strong>Περιβαλλοντικές και φυσικές δραστηριότητες:</strong> Εξερεύνηση της φύσης, κινητικά παιχνίδια και δραστηριότητες που ενισχύουν τη σωματική άσκηση.</li>
+            <li><strong>Ψυχαγωγία και δημιουργία:</strong> Θεματικά παιχνίδια, διαδραστικές δραστηριότητες, μουσική και ψυχαγωγικές προκλήσεις.</li>
+            <li><strong>Ομαδικότητα &amp; Κοινωνικοποίηση:</strong> Μέσα από ειδικά σχεδιασμένα προγράμματα, οι μαθητές ενισχύουν τη συνεργασία, την επικοινωνία και τη φιλία.</li>
+          </ul>
+          <p>Με εξειδικευμένους παιδαγωγούς και προπονητές, σύγχρονες εγκαταστάσεις και απόλυτη ασφάλεια, το Enjoykids.gr εγγυάται μια μοναδική σχολική εκδρομή, γεμάτη εμπειρίες που θα μείνουν αξέχαστες στους μαθητές!</p>
+          <p>Κλείστε τώρα την εκδρομή του σχολείου σας και χαρίστε στους μαθητές σας μια ξεχωριστή, γεμάτη δράση και γνώση ημέρα!</p>
+        </div>
       </div>
     </section>
 
