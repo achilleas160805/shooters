@@ -830,7 +830,7 @@
 
     /* ============================================================
        ENJOYKIDS BACKGROUNDS (summer-camp, paidika-parti, sxolikes-ekdromes)
-       Full-bleed image + soft vignette + white text
+       Full-bleed image + soft vignette + white bold text
        ============================================================ */
     #page-summer-camp,
     #page-paidika-parti,
@@ -863,7 +863,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.5) 100%);
+      background: radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, 0.55) 100%);
       pointer-events: none;
     }
 
@@ -892,18 +892,29 @@
       justify-content: center;
     }
 
-    /* White text over the background */
+    /* White bold text over the background */
     #page-summer-camp .enjoykids-content,
     #page-paidika-parti .enjoykids-content,
     #page-sxolikes-ekdromes .enjoykids-content {
       color: #FFFFFF;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+      font-weight: 700;
+      text-shadow:
+        0 2px 14px rgba(0, 0, 0, 0.65),
+        0 0 30px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Paragraphs bold too */
+    #page-summer-camp .enjoykids-content p,
+    #page-paidika-parti .enjoykids-content p,
+    #page-sxolikes-ekdromes .enjoykids-content p {
+      font-weight: 700;
     }
 
     /* Subtitle stays white, underline white */
     #page-paidika-parti .enjoykids-subtitle,
     #page-sxolikes-ekdromes .enjoykids-subtitle {
       color: #FFFFFF;
+      font-weight: 700;
     }
 
     #page-paidika-parti .enjoykids-subtitle::after,
@@ -911,7 +922,7 @@
       background-color: #FFFFFF;
     }
 
-    /* List items: semi-transparent dark glass so white text stays readable */
+    /* List: keep clean — no dark box, just soft shadow behind the text */
     #page-paidika-parti .enjoykids-list,
     #page-sxolikes-ekdromes .enjoykids-list {
       border-top-color: rgba(255, 255, 255, 0.35);
@@ -919,9 +930,13 @@
 
     #page-paidika-parti .enjoykids-list li,
     #page-sxolikes-ekdromes .enjoykids-list li {
-      background-color: rgba(24, 51, 38, 0.55);
+      background-color: transparent;
       border-bottom-color: rgba(255, 255, 255, 0.25);
       color: #FFFFFF;
+      font-weight: 700;
+      text-shadow:
+        0 2px 14px rgba(0, 0, 0, 0.7),
+        0 0 30px rgba(0, 0, 0, 0.4);
     }
 
     #page-paidika-parti .enjoykids-list li::before,
@@ -931,8 +946,8 @@
 
     #page-paidika-parti .enjoykids-list li:hover,
     #page-sxolikes-ekdromes .enjoykids-list li:hover {
-      background-color: rgba(24, 51, 38, 0.72);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      background-color: rgba(24, 51, 38, 0.28);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
 
     /* 3-Column Flat Contact Grid */
