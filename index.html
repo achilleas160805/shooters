@@ -413,10 +413,10 @@
       margin-bottom: 0;
     }
 
-    /* 2x2 Flat Contact Grid (No Contact Form) */
+    /* 3-Column Flat Contact Grid (No Contact Form) */
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       border-top: 2px solid var(--green);
       border-left: 1px solid var(--border);
     }
@@ -661,6 +661,7 @@
       <nav class="desktop-nav" aria-label="Κύρια πλοήγηση">
         <button type="button" class="nav-link active" data-page="taytotita">Ταυτότητα</button>
         <button type="button" class="nav-link" data-page="akadimia">Ακαδημία</button>
+        <button type="button" class="nav-link" data-page="parti-ekdromes">Πάρτι - Εκδρομές</button>
         <button type="button" class="nav-link" data-page="epikoinonia">Επικοινωνία</button>
       </nav>
 
@@ -674,6 +675,7 @@
     <button type="button" class="mobile-menu-close" id="mobileCloseBtn" aria-label="Κλείσιμο μενού">Κλείσιμο</button>
     <button type="button" class="mobile-nav-link active" data-page="taytotita">Ταυτότητα</button>
     <button type="button" class="mobile-nav-link" data-page="akadimia">Ακαδημία</button>
+    <button type="button" class="mobile-nav-link" data-page="parti-ekdromes">Πάρτι - Εκδρομές</button>
     <button type="button" class="mobile-nav-link" data-page="epikoinonia">Επικοινωνία</button>
   </nav>
 
@@ -708,6 +710,10 @@
       </div>
     </section>
 
+    <!-- Πάρτι - Εκδρομές -->
+    <section class="page" id="page-parti-ekdromes">
+    </section>
+
     <!-- Επικοινωνία -->
     <section class="page" id="page-epikoinonia">
       <div class="contact-grid">
@@ -718,10 +724,6 @@
         <div class="contact-cell">
           <div class="contact-label">Email</div>
           <div class="contact-value"><a href="mailto:info@shootersacademy.gr">info@shootersacademy.gr</a></div>
-        </div>
-        <div class="contact-cell">
-          <div class="contact-label">Διεύθυνση</div>
-          <div class="contact-value">—</div>
         </div>
         <div class="contact-cell">
           <div class="contact-label">Social Media</div>
