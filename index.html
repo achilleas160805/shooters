@@ -828,6 +828,7 @@
       filter: none;
       will-change: auto;
       transition: opacity 0.45s var(--ease-120hz);
+      contain: layout paint;
     }
 
     .enjoykids-bg {
@@ -1565,6 +1566,180 @@
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-delay: 0s !important; }
+    }
+
+    /* ============================================================
+       ENJOYKIDS PERFORMANCE + LUXURY CARD (new)
+       - No blur/backdrop/animated photo on the fixed background
+       - Editorial cream card with gold double frame & corner details
+       ============================================================ */
+
+    /* Replace heavy animated blurred photo with a static graded image
+       and a cheap, GPU-only gradient sheen. */
+    .enjoykids-bg::before {
+      inset: 0;
+      filter: none;
+      opacity: 0.9;
+      transform: none;
+      animation: none;
+      background-blend-mode: multiply;
+      background-color: #6E5A32;
+    }
+
+    .enjoykids-bg::after {
+      background:
+        radial-gradient(ellipse 80% 70% at 85% 8%, rgba(255, 196, 105, 0.42), rgba(255, 170, 80, 0.14) 45%, transparent 72%),
+        linear-gradient(180deg, rgba(255, 160, 70, 0.08) 0%, rgba(40, 25, 8, 0.14) 45%, rgba(10, 20, 12, 0.72) 100%);
+    }
+
+    .enjoykids-bokeh {
+      opacity: 0.55;
+    }
+
+    .enjoykids-bokeh::before,
+    .enjoykids-bokeh::after {
+      animation: none;
+      inset: 0;
+    }
+
+    /* Refined editorial card */
+    .enjoykids-layout .enjoykids-content {
+      position: relative;
+      padding: 76px 84px;
+      background:
+        radial-gradient(120% 80% at 0% 0%, rgba(184, 151, 90, 0.07), transparent 55%),
+        radial-gradient(120% 80% at 100% 100%, rgba(184, 151, 90, 0.06), transparent 55%),
+        var(--cream);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.65) inset,
+        0 30px 70px rgba(12, 18, 9, 0.32),
+        0 2px 0 rgba(184, 151, 90, 0.35);
+      border: 1px solid rgba(184, 151, 90, 0.55);
+      outline: 1px solid rgba(184, 151, 90, 0.18);
+      outline-offset: 6px;
+    }
+
+    /* Thin gold corner marks on the card */
+    .enjoykids-layout .enjoykids-content::before,
+    .enjoykids-layout .enjoykids-content::after {
+      content: "";
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      border: 1px solid var(--gold);
+      pointer-events: none;
+      opacity: 0.85;
+    }
+    .enjoykids-layout .enjoykids-content::before {
+      top: 14px;
+      left: 14px;
+      border-right: 0;
+      border-bottom: 0;
+    }
+    .enjoykids-layout .enjoykids-content::after {
+      bottom: 14px;
+      right: 14px;
+      border-left: 0;
+      border-top: 0;
+    }
+
+    /* Lead paragraph */
+    .enjoykids-layout .enjoykids-content > p:first-child {
+      position: relative;
+      font-size: 21px;
+      line-height: 1.8;
+      letter-spacing: 0.005em;
+      color: #223c2d;
+      padding-bottom: 6px;
+    }
+
+    .enjoykids-layout .enjoykids-content > p {
+      color: #2b4636;
+      text-wrap: pretty;
+    }
+
+    /* Left column label: gold rather than plain green */
+    .enjoykids-layout .enjoykids-subtitle {
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      padding-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .enjoykids-layout .enjoykids-subtitle::after {
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), rgba(184, 151, 90, 0));
+    }
+
+    /* List refinement */
+    .enjoykids-layout .enjoykids-list {
+      border-top: 1px solid rgba(184, 151, 90, 0.45);
+    }
+
+    .enjoykids-layout .enjoykids-list li {
+      padding: 20px 0 20px 34px;
+      border-bottom: 1px solid rgba(207, 200, 184, 0.75);
+      color: #2b4636;
+      line-height: 1.7;
+    }
+
+    .enjoykids-layout .enjoykids-list li::before {
+      content: "";
+      left: 4px;
+      top: 26px;
+      width: 7px;
+      height: 7px;
+      background-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184, 151, 90, 0.15);
+      transform: rotate(45deg);
+    }
+
+    .enjoykids-layout .enjoykids-list li strong {
+      display: block;
+      font-size: 17px;
+      letter-spacing: 0.01em;
+      margin-bottom: 5px;
+      color: #183326;
+    }
+
+    .enjoykids-layout .enjoykids-list + p {
+      padding-top: 32px;
+      border-top: 1px solid rgba(184, 151, 90, 0.45);
+    }
+
+    /* Mobile card refinements */
+    @media (max-width: 900px) {
+      .enjoykids-layout .enjoykids-content {
+        padding: 40px 24px;
+        border: 1px solid rgba(184, 151, 90, 0.5);
+        outline-offset: 4px;
+      }
+
+      .enjoykids-layout .enjoykids-content::before,
+      .enjoykids-layout .enjoykids-content::after {
+        width: 30px;
+        height: 30px;
+      }
+      .enjoykids-layout .enjoykids-content::before { top: 8px; left: 8px; }
+      .enjoykids-layout .enjoykids-content::after { bottom: 8px; right: 8px; }
+
+      .enjoykids-layout .enjoykids-content > p:first-child {
+        font-size: 18px;
+      }
+
+      .enjoykids-layout .enjoykids-subtitle {
+        color: var(--gold);
+        margin-bottom: 22px;
+      }
+
+      .enjoykids-layout .enjoykids-list li {
+        padding: 16px 0 16px 26px;
+      }
+
+      .enjoykids-layout .enjoykids-list li::before {
+        top: 22px;
+      }
     }
   </style>
 </head>
