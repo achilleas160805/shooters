@@ -17,6 +17,8 @@
       --border: #CFC8B8;
       --header-h: 76px;
       --ease-120hz: cubic-bezier(0.16, 1, 0.3, 1);
+      --gold: #B8975A;
+      --gold-light: #D6B874;
     }
 
     *, *::before, *::after {
@@ -35,10 +37,7 @@
       overflow-x: hidden;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
     button {
       font-family: 'Play', sans-serif;
@@ -595,7 +594,7 @@
     .academy-text p:last-child { margin-bottom: 0; }
 
     /* ============================================================
-       ENJOYKIDS — CLEAN BG, GPU-ONLY ANIMATIONS, NO FIXED LAYERS
+       ENJOYKIDS — CLEAN BG, RICH GPU-ONLY TEXT ANIMATIONS
        ============================================================ */
 
     #page-summer-camp,
@@ -642,11 +641,14 @@
       font-weight: 700;
       letter-spacing: 0.32em;
       text-transform: uppercase;
-      color: var(--gold, #B8975A);
+      color: var(--gold);
       margin-bottom: 14px;
       display: inline-flex;
       align-items: center;
       gap: 12px;
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 0.7s var(--ease-120hz), transform 0.7s var(--ease-120hz);
     }
 
     .enjoykids-brand::before {
@@ -666,6 +668,9 @@
       line-height: 1.05;
       letter-spacing: -0.01em;
       color: var(--green);
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 0.8s var(--ease-120hz), transform 0.8s var(--ease-120hz);
     }
 
     .enjoykids-hero::after {
@@ -674,14 +679,14 @@
       height: 1px;
       margin-top: 26px;
       transform-origin: left center;
-      background: linear-gradient(90deg, #B8975A, rgba(184, 151, 90, 0));
+      background: linear-gradient(90deg, var(--gold), rgba(184, 151, 90, 0));
       transform: scaleX(0);
       transition: transform 1s var(--ease-120hz) 0.35s;
     }
 
-    .page.visible .enjoykids-hero::after {
-      transform: scaleX(1);
-    }
+    .page.visible .enjoykids-brand { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 0.05s; }
+    .page.visible .enjoykids-title { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 0.15s; }
+    .page.visible .enjoykids-hero::after { transform: scaleX(1); }
 
     /* Card */
     .enjoykids-layout .enjoykids-content {
@@ -710,13 +715,20 @@
       text-align: left;
       opacity: 0;
       transform: translate3d(0, 16px, 0);
-      transition: opacity 0.7s var(--ease-120hz), transform 0.7s var(--ease-120hz);
+      transition: opacity 0.7s var(--ease-120hz), transform 0.7s var(--ease-120hz), box-shadow 0.5s var(--ease-120hz);
     }
 
     .page.visible .enjoykids-content {
       opacity: 1;
       transform: translate3d(0, 0, 0);
       transition-delay: 0.1s;
+    }
+
+    .enjoykids-layout .enjoykids-content:hover {
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.65) inset,
+        0 36px 80px rgba(12, 18, 9, 0.14),
+        0 2px 0 rgba(184, 151, 90, 0.45);
     }
 
     /* Corner gold marks */
@@ -726,7 +738,7 @@
       position: absolute;
       width: 46px;
       height: 46px;
-      border: 1px solid #B8975A;
+      border: 1px solid var(--gold);
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.8s var(--ease-120hz) 0.4s;
@@ -753,8 +765,8 @@
       margin-bottom: 26px;
       color: #2b4636;
       opacity: 0;
-      transform: translate3d(0, 12px, 0);
-      transition: opacity 0.6s var(--ease-120hz), transform 0.6s var(--ease-120hz);
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 0.6s var(--ease-120hz), transform 0.6s var(--ease-120hz), color 0.35s var(--ease-120hz);
     }
 
     .enjoykids-layout .enjoykids-content > p:first-child {
@@ -773,7 +785,14 @@
       width: 56px;
       height: 1px;
       margin-top: 22px;
-      background: linear-gradient(90deg, #B8975A, rgba(184, 151, 90, 0));
+      background: linear-gradient(90deg, var(--gold), rgba(184, 151, 90, 0));
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.9s var(--ease-120hz) 0.45s;
+    }
+
+    .page.visible .enjoykids-layout .enjoykids-content > p:first-child::after {
+      transform: scaleX(1);
     }
 
     .enjoykids-layout .enjoykids-content > p:last-child { margin-bottom: 0; }
@@ -783,9 +802,10 @@
       transform: translate3d(0, 0, 0);
     }
 
-    .page.visible .enjoykids-layout .enjoykids-content > p:nth-child(1) { transition-delay: 0.25s; }
-    .page.visible .enjoykids-layout .enjoykids-content > p:nth-child(2) { transition-delay: 0.35s; }
-    .page.visible .enjoykids-layout .enjoykids-content > p:nth-child(3) { transition-delay: 0.45s; }
+    .page.visible .enjoykids-layout .enjoykids-content > p:nth-of-type(1) { transition-delay: 0.25s; }
+    .page.visible .enjoykids-layout .enjoykids-content > p:nth-of-type(2) { transition-delay: 0.35s; }
+    .page.visible .enjoykids-layout .enjoykids-content > p:nth-of-type(3) { transition-delay: 0.45s; }
+    .page.visible .enjoykids-layout .enjoykids-content > p:nth-of-type(4) { transition-delay: 0.55s; }
 
     /* Subtitle */
     .enjoykids-layout .enjoykids-subtitle {
@@ -800,14 +820,14 @@
       text-align: left;
       padding-bottom: 14px;
       line-height: 1.5;
-      color: #B8975A;
+      color: var(--gold);
       display: inline-flex;
       align-items: center;
       gap: 10px;
       position: relative;
       opacity: 0;
-      transform: translate3d(0, 10px, 0);
-      transition: opacity 0.6s var(--ease-120hz) 0.4s, transform 0.6s var(--ease-120hz) 0.4s;
+      transform: translate3d(0, 12px, 0);
+      transition: opacity 0.6s var(--ease-120hz) 0.4s, transform 0.6s var(--ease-120hz) 0.4s, letter-spacing 0.6s var(--ease-120hz) 0.4s;
     }
 
     .enjoykids-layout .enjoykids-subtitle::before {
@@ -829,7 +849,7 @@
       right: 0;
       bottom: 0;
       height: 1px;
-      background: linear-gradient(90deg, #B8975A, rgba(184, 151, 90, 0));
+      background: linear-gradient(90deg, var(--gold), rgba(184, 151, 90, 0));
       transform: scaleX(0);
       transform-origin: left center;
       transition: transform 0.9s var(--ease-120hz) 0.55s;
@@ -838,6 +858,7 @@
     .page.visible .enjoykids-layout .enjoykids-subtitle {
       opacity: 1;
       transform: translate3d(0, 0, 0);
+      letter-spacing: 0.26em;
     }
 
     .page.visible .enjoykids-layout .enjoykids-subtitle::after {
@@ -864,8 +885,8 @@
       text-align: left;
       color: #2b4636;
       opacity: 0;
-      transform: translate3d(0, 10px, 0);
-      transition: opacity 0.55s var(--ease-120hz), transform 0.45s var(--ease-120hz), color 0.35s var(--ease-120hz);
+      transform: translate3d(-6px, 10px, 0);
+      transition: opacity 0.55s var(--ease-120hz), transform 0.5s var(--ease-120hz), color 0.35s var(--ease-120hz), padding-left 0.35s var(--ease-120hz);
     }
 
     .enjoykids-layout .enjoykids-list li::before {
@@ -894,6 +915,7 @@
     .enjoykids-layout .enjoykids-list li:hover {
       transform: translate3d(6px, 0, 0);
       color: #183326;
+      padding-left: 42px;
     }
 
     .enjoykids-layout .enjoykids-list li:hover::before {
@@ -912,17 +934,6 @@
       padding-top: 32px;
       border-top: 1px solid rgba(184, 151, 90, 0.45);
     }
-
-    /* Hero / brand / title entrance */
-    .enjoykids-brand,
-    .enjoykids-title {
-      opacity: 0;
-      transform: translate3d(0, 14px, 0);
-      transition: opacity 0.7s var(--ease-120hz), transform 0.7s var(--ease-120hz);
-    }
-
-    .page.visible .enjoykids-brand { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 0.05s; }
-    .page.visible .enjoykids-title { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 0.15s; }
 
     /* Contact & luxury layer preserved below */
     .contact-grid {
@@ -1109,7 +1120,8 @@
       .enjoykids-layout .enjoykids-content::before,
       .enjoykids-layout .enjoykids-content::after { opacity: 0.85; }
       .enjoykids-layout .enjoykids-subtitle::after,
-      .enjoykids-hero::after { transform: scaleX(1); }
+      .enjoykids-hero::after,
+      .enjoykids-layout .enjoykids-content > p:first-child::after { transform: scaleX(1); }
     }
 
     @media (min-width: 901px) and (max-width: 1150px) {
@@ -1225,8 +1237,6 @@
     }
 
     /* Luxury layer (unchanged for non-enjoykids pages) */
-    :root { --gold: #B8975A; --gold-light: #D6B874; }
-
     .page {
       filter: none;
       transition: opacity 0.6s var(--ease-120hz), transform 0.6s var(--ease-120hz);
