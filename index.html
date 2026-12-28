@@ -691,7 +691,7 @@
 
     /* Enjoykids Subpages Content & 120Hz Smooth Animations */
     .enjoykids-content {
-      max-width: 920px;
+      max-width: 900px;
       margin: 0 auto;
       padding: 16px 16px 32px;
       font-size: 19px;
@@ -788,49 +788,40 @@
     }
 
     /* ============================================================
-       ENJOYKIDS: SLOWER, SMOOTHER, MORE IMPRESSIVE REVEAL
+       ENJOYKIDS: LIGHT, SMOOTH REVEAL (opacity + transform only)
        ============================================================ */
     .page .enjoykids-content > * {
       opacity: 0;
-      transform: translate3d(0, 28px, 0) scale(0.985);
-      filter: blur(6px);
+      transform: translate3d(0, 18px, 0);
       transition:
-        opacity 1.1s var(--ease-120hz),
-        transform 1.1s var(--ease-120hz),
-        filter 1.1s var(--ease-120hz);
-      will-change: opacity, transform, filter;
+        opacity 0.7s var(--ease-120hz),
+        transform 0.7s var(--ease-120hz);
     }
 
     .page.visible .enjoykids-content > * {
       opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-      filter: blur(0);
+      transform: translate3d(0, 0, 0);
     }
 
-    /* Staggered delays — slower and more cinematic */
-    .page.visible .enjoykids-content > *:nth-child(1) { transition-delay: 0.10s; }
-    .page.visible .enjoykids-content > *:nth-child(2) { transition-delay: 0.28s; }
-    .page.visible .enjoykids-content > *:nth-child(3) { transition-delay: 0.46s; }
-    .page.visible .enjoykids-content > *:nth-child(4) { transition-delay: 0.64s; }
-    .page.visible .enjoykids-content > *:nth-child(5) { transition-delay: 0.82s; }
-    .page.visible .enjoykids-content > *:nth-child(6) { transition-delay: 1.00s; }
-    .page.visible .enjoykids-content > *:nth-child(7) { transition-delay: 1.18s; }
-    .page.visible .enjoykids-content > *:nth-child(8) { transition-delay: 1.36s; }
+    .page.visible .enjoykids-content > *:nth-child(1) { transition-delay: 0.05s; }
+    .page.visible .enjoykids-content > *:nth-child(2) { transition-delay: 0.13s; }
+    .page.visible .enjoykids-content > *:nth-child(3) { transition-delay: 0.21s; }
+    .page.visible .enjoykids-content > *:nth-child(4) { transition-delay: 0.29s; }
+    .page.visible .enjoykids-content > *:nth-child(5) { transition-delay: 0.37s; }
+    .page.visible .enjoykids-content > *:nth-child(6) { transition-delay: 0.45s; }
 
-    /* Subtitle line animation — slower */
     .page.visible .enjoykids-subtitle::after {
-      transition-delay: 0.5s;
-      transition-duration: 1s;
+      transition-delay: 0.3s;
+      transition-duration: 0.8s;
     }
 
-    /* Fix: hover must win over the visible transform once revealed */
     .page.visible .enjoykids-list li:hover {
       transform: translate3d(0, -2px, 0);
     }
 
     /* ============================================================
-       ENJOYKIDS BACKGROUNDS (summer-camp, paidika-parti, sxolikes-ekdromes)
-       Crisp Background + Soft Edge Vignette (No image blur)
+       ENJOYKIDS PREMIUM (summer-camp, paidika-parti, sxolikes-ekdromes)
+       Sharp image, blur only behind the text panel
        ============================================================ */
     #page-summer-camp,
     #page-paidika-parti,
@@ -839,127 +830,168 @@
       max-width: none;
       width: 100%;
       padding: 0;
-      overflow: hidden;
+      transform: none;
+      filter: none;
+      will-change: auto;
+      transition: opacity 0.45s var(--ease-120hz);
     }
 
     .enjoykids-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 0;
+      background-color: #10261B;
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      z-index: 0;
-      transform: scale(1.04) translateZ(0);
-      -webkit-transform: scale(1.04) translateZ(0);
-      transform-origin: center center;
-      will-change: transform;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
+      pointer-events: none;
     }
 
     .enjoykids-bg::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, 0.55) 100%);
-      pointer-events: none;
+      background: linear-gradient(180deg, rgba(8, 20, 14, 0.05) 0%, rgba(8, 20, 14, 0.15) 50%, rgba(8, 20, 14, 0.45) 100%);
     }
 
-    /* Summer Camp: Υπαίθριο αθλητικό καμπ, δράση & φύση (απρόσωπο, ρεαλιστικό) */
     #page-summer-camp .enjoykids-bg {
-      background-image: url('https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=2000&q=85');
+      background-image: url('enjoy-camp.jpg');
     }
 
-    /* Παιδικά Πάρτι: Γιορτινή υπαίθρια ατμόσφαιρα, μπαλόνια, χαρά (απρόσωπο, premium) */
     #page-paidika-parti .enjoykids-bg {
-      background-image: url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=2000&q=85');
+      background-image: url('enjoy-party.jpg');
     }
 
-    /* Σχολικές Εκδρομές: Εξερεύνηση στη φύση & ομαδικότητα (απρόσωπο, φυσικό περιβάλλον) */
     #page-sxolikes-ekdromes .enjoykids-bg {
-      background-image: url('https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=2000&q=85');
+      background-image: url('enjoy-school.jpg');
     }
 
-    /* Wrap the existing content so it sits above the background */
     .enjoykids-layout {
       position: relative;
       z-index: 1;
       max-width: 1280px;
       margin: 0 auto;
-      padding: 56px 24px 80px;
+      padding: 26vh 24px 80px;
       min-height: calc(100vh - var(--header-h));
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
     }
 
-    /* ============================================================
-       PREMIUM GLASSMORPHISM: ΘΟΛΩΣΗ ΜΟΝΟ ΣΤΗΝ ΠΕΡΙΟΧΗ ΤΟΥ ΚΕΙΜΕΝΟΥ
-       ============================================================ */
-    #page-summer-camp .enjoykids-content,
-    #page-paidika-parti .enjoykids-content,
-    #page-sxolikes-ekdromes .enjoykids-content {
-      background: rgba(18, 38, 28, 0.62);
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 20px;
-      padding: clamp(28px, 4vw, 44px) clamp(22px, 3.5vw, 40px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    .enjoykids-layout .enjoykids-content {
+      position: relative;
+      width: 100%;
+      max-width: 920px;
+      padding: 56px 56px 52px;
+      color: #F8F5EC;
+      font-size: 18px;
+      line-height: 1.85;
+      background: rgba(12, 30, 21, 0.68);
+      backdrop-filter: blur(16px) saturate(130%);
+      -webkit-backdrop-filter: blur(16px) saturate(130%);
+      border: 1px solid rgba(214, 184, 116, 0.55);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Inner gold hairline frame */
+    .enjoykids-layout .enjoykids-content::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(214, 184, 116, 0.22);
+      pointer-events: none;
+    }
+
+    .enjoykids-hero {
+      margin-bottom: 30px;
+    }
+
+    .enjoykids-brand {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: #D6B874;
+      margin-bottom: 12px;
+    }
+
+    .enjoykids-title {
+      font-size: clamp(30px, 4.6vw, 52px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
       color: #FFFFFF;
-      font-weight: 700;
-      text-shadow:
-        0 2px 14px rgba(0, 0, 0, 0.65),
-        0 0 30px rgba(0, 0, 0, 0.35);
     }
 
-    /* Paragraphs bold too */
-    #page-summer-camp .enjoykids-content p,
-    #page-paidika-parti .enjoykids-content p,
-    #page-sxolikes-ekdromes .enjoykids-content p {
-      font-weight: 700;
+    .enjoykids-hero::after {
+      content: "";
+      display: block;
+      width: 90px;
+      height: 1px;
+      margin: 22px auto 0;
+      background: linear-gradient(90deg, transparent, #D6B874, transparent);
     }
 
-    /* Subtitle stays white, underline white */
-    #page-paidika-parti .enjoykids-subtitle,
-    #page-sxolikes-ekdromes .enjoykids-subtitle {
+    .enjoykids-layout .enjoykids-subtitle {
+      color: #D6B874;
+      margin: 20px auto 26px;
+      letter-spacing: 0.24em;
+      font-size: 14px;
+    }
+
+    .enjoykids-layout .enjoykids-subtitle::after {
+      height: 1px;
+      background-color: #D6B874;
+    }
+
+    .enjoykids-layout .enjoykids-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      max-width: none;
+      border: 0;
+      margin-bottom: 34px;
+      counter-reset: offer;
+    }
+
+    .enjoykids-layout .enjoykids-list li {
+      counter-increment: offer;
+      padding: 22px 20px;
+      font-size: 16px;
+      line-height: 1.65;
+      background-color: rgba(245, 241, 232, 0.07);
+      border: 1px solid rgba(214, 184, 116, 0.28);
+      will-change: auto;
+      transition: transform 0.3s var(--ease-120hz), background-color 0.3s var(--ease-120hz), border-color 0.3s var(--ease-120hz);
+    }
+
+    .enjoykids-layout .enjoykids-list li::before {
+      content: counter(offer, decimal-leading-zero);
+      position: static;
+      display: block;
+      width: auto;
+      margin-bottom: 8px;
+      background: none;
+      transform: none;
+      color: #D6B874;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+    }
+
+    .enjoykids-layout .enjoykids-list li:hover {
+      background-color: rgba(214, 184, 116, 0.14);
+      border-color: #D6B874;
+      box-shadow: none;
+    }
+
+    .enjoykids-list li strong {
       color: #FFFFFF;
-      font-weight: 700;
-    }
-
-    #page-paidika-parti .enjoykids-subtitle::after,
-    #page-sxolikes-ekdromes .enjoykids-subtitle::after {
-      background-color: #FFFFFF;
-    }
-
-    /* List: keep clean — no dark box, just soft shadow behind the text */
-    #page-paidika-parti .enjoykids-list,
-    #page-sxolikes-ekdromes .enjoykids-list {
-      border-top-color: rgba(255, 255, 255, 0.35);
-    }
-
-    #page-paidika-parti .enjoykids-list li,
-    #page-sxolikes-ekdromes .enjoykids-list li {
-      background-color: transparent;
-      border-bottom-color: rgba(255, 255, 255, 0.25);
-      color: #FFFFFF;
-      font-weight: 700;
-      text-shadow:
-        0 2px 14px rgba(0, 0, 0, 0.7),
-        0 0 30px rgba(0, 0, 0, 0.4);
-    }
-
-    #page-paidika-parti .enjoykids-list li::before,
-    #page-sxolikes-ekdromes .enjoykids-list li::before {
-      background-color: #FFFFFF;
-    }
-
-    #page-paidika-parti .enjoykids-list li:hover,
-    #page-sxolikes-ekdromes .enjoykids-list li:hover {
-      background-color: rgba(24, 51, 38, 0.38);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
 
     /* 3-Column Flat Contact Grid */
@@ -1177,6 +1209,13 @@
       }
     }
 
+    /* Narrow desktop: keep logo only, so the longer menu label fits */
+    @media (min-width: 901px) and (max-width: 1150px) {
+      .brand span {
+        display: none;
+      }
+    }
+
     /* Responsive Breakpoint (<= 900px) */
     @media (max-width: 900px) {
       .desktop-nav,
@@ -1228,19 +1267,32 @@
         line-height: 1.7;
       }
 
-      .enjoykids-content {
-        font-size: 16px;
-        line-height: 1.7;
-        padding: 24px 18px;
-      }
-
-      .enjoykids-list li {
-        font-size: 15px;
-        padding: 12px 14px;
-      }
-
       .enjoykids-layout {
-        padding: 40px 20px 104px;
+        padding: 22vh 14px 112px;
+      }
+
+      .enjoykids-layout .enjoykids-content {
+        padding: 36px 22px 34px;
+        font-size: 16px;
+        line-height: 1.75;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        background: rgba(12, 30, 21, 0.76);
+      }
+
+      .enjoykids-layout .enjoykids-list {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .enjoykids-layout .enjoykids-list li {
+        font-size: 15px;
+        padding: 16px 14px;
+      }
+
+      .enjoykids-brand {
+        letter-spacing: 0.22em;
+        font-size: 11px;
       }
 
       .contact-grid {
@@ -1312,6 +1364,137 @@
         }
       }
     }
+
+    /* ============================================================
+       LUXURY LAYER: animations & gold details on the whole site
+       ============================================================ */
+    :root { --gold: #B8975A; --gold-light: #D6B874; }
+
+    /* Smooth page changes without heavy blur */
+    .page {
+      filter: none;
+      will-change: auto;
+      transition: opacity 0.6s var(--ease-120hz), transform 0.6s var(--ease-120hz);
+    }
+    .page.visible { filter: none; }
+
+    /* Scroll progress bar */
+    .lux-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transform: scaleX(0);
+      transform-origin: left;
+      z-index: 160;
+      pointer-events: none;
+    }
+
+    /* Gold details: header & menus */
+    .site-header { border-bottom-color: var(--gold); }
+    .nav-link::after { background-color: var(--gold); }
+    .nav-link.active { border-bottom-color: var(--gold); }
+    .nav-dropdown-menu { border-top-color: var(--gold); }
+    .nav-dropdown-item::before { background-color: var(--gold); }
+    .mobile-menu { border-top-color: var(--gold); }
+    .brand-logo { transition: transform 0.5s var(--ease-120hz); }
+    .brand:hover .brand-logo { transform: rotate(-8deg) scale(1.1); }
+
+    .lux-ready .brand,
+    .lux-ready .desktop-nav > *,
+    .lux-ready .header-phone {
+      animation: luxDown 0.8s var(--ease-120hz) backwards;
+    }
+    .lux-ready .desktop-nav > *:nth-child(1) { animation-delay: 0.08s; }
+    .lux-ready .desktop-nav > *:nth-child(2) { animation-delay: 0.14s; }
+    .lux-ready .desktop-nav > *:nth-child(3) { animation-delay: 0.20s; }
+    .lux-ready .desktop-nav > *:nth-child(4) { animation-delay: 0.26s; }
+    .lux-ready .header-phone { animation-delay: 0.32s; }
+
+    /* Identity: gold corners */
+    .identity-layout::before,
+    .identity-layout::after {
+      content: "";
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      border: 1px solid var(--gold-light);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .identity-layout::before { top: 28px; left: 28px; border-right: 0; border-bottom: 0; }
+    .identity-layout::after { bottom: 28px; right: 28px; border-left: 0; border-top: 0; }
+    .lux-ready .page.visible .identity-layout::before { animation: luxCornerA 1.2s var(--ease-120hz) 0.2s forwards; }
+    .lux-ready .page.visible .identity-layout::after { animation: luxCornerB 1.2s var(--ease-120hz) 0.2s forwards; }
+
+    /* Academy */
+    .academy-banner-wrap { border-bottom: 2px solid var(--gold); }
+    .academy-text::before {
+      content: "";
+      display: block;
+      width: 120px;
+      height: 2px;
+      margin: 0 auto 28px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .lux-ready .page.visible .academy-text::before { animation: luxLine 1.2s var(--ease-120hz) 0.3s backwards; }
+    .lux-ready .page.visible .academy-text p { animation: luxUp 0.9s var(--ease-120hz) 0.2s backwards; }
+
+    /* Enjoykids */
+    .lux-ready .page.visible .enjoykids-hero::after { animation: luxLine 1.3s var(--ease-120hz) 0.4s backwards; }
+    .lux-ready .page.visible .enjoykids-title { animation: luxUp 1s var(--ease-120hz) 0.2s backwards; }
+    .lux-ready .page.visible .enjoykids-list li { animation: luxUp 0.7s var(--ease-120hz) backwards; }
+    .lux-ready .page.visible .enjoykids-list li:nth-child(1) { animation-delay: 0.30s; }
+    .lux-ready .page.visible .enjoykids-list li:nth-child(2) { animation-delay: 0.37s; }
+    .lux-ready .page.visible .enjoykids-list li:nth-child(3) { animation-delay: 0.44s; }
+    .lux-ready .page.visible .enjoykids-list li:nth-child(4) { animation-delay: 0.51s; }
+    .lux-ready .page.visible .enjoykids-list li:nth-child(5) { animation-delay: 0.58s; }
+    .lux-ready .page.visible .enjoykids-list li:nth-child(6) { animation-delay: 0.65s; }
+
+    .enjoykids-layout .enjoykids-list li::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 35%, rgba(255, 236, 190, 0.22) 50%, transparent 65%);
+      transform: translateX(-110%);
+      transition: transform 0.8s var(--ease-120hz);
+      pointer-events: none;
+    }
+    .enjoykids-layout .enjoykids-list li:hover::after { transform: translateX(110%); }
+
+    /* Contact */
+    .contact-grid { border-top-color: var(--gold); }
+    .contact-cell::before { background-color: var(--gold); }
+    .contact-map-wrap { border-top-color: var(--gold); }
+    .lux-ready .page.visible .contact-cell { animation: luxUp 0.8s var(--ease-120hz) backwards; }
+    .lux-ready .page.visible .contact-cell:nth-child(2) { animation-delay: 0.12s; }
+    .lux-ready .page.visible .contact-cell:nth-child(3) { animation-delay: 0.24s; }
+    .lux-ready .page.visible .contact-map-wrap { animation: luxUp 1s var(--ease-120hz) 0.35s backwards; }
+
+    /* Image effect on desktop only, to keep mobile smooth */
+    @media (min-width: 901px) {
+      .lux-ready .page.visible .enjoykids-bg { animation: luxSettle 1.6s var(--ease-120hz) backwards; }
+    }
+
+    @media (max-width: 900px) {
+      .identity-layout::before,
+      .identity-layout::after { width: 40px; height: 40px; }
+      .identity-layout::before { top: 14px; left: 14px; }
+      .identity-layout::after { bottom: 96px; right: 14px; }
+    }
+
+    @keyframes luxUp { from { opacity: 0; transform: translateY(24px); } }
+    @keyframes luxDown { from { opacity: 0; transform: translateY(-14px); } }
+    @keyframes luxLine { from { opacity: 0; transform: scaleX(0); } }
+    @keyframes luxSettle { from { transform: scale(1.08); } }
+    @keyframes luxCornerA { from { opacity: 0; transform: translate(24px, 24px); } to { opacity: 0.85; transform: none; } }
+    @keyframes luxCornerB { from { opacity: 0; transform: translate(-24px, -24px); } to { opacity: 0.85; transform: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-delay: 0s !important; }
+    }
   </style>
 </head>
 <body>
@@ -1334,7 +1517,7 @@
         <button type="button" class="nav-link active" data-page="taytotita">Ταυτότητα</button>
         <button type="button" class="nav-link" data-page="akadimia">Ακαδημία</button>
         <div class="nav-dropdown">
-          <span class="nav-link nav-dropdown-trigger" id="enjoykidsTrigger" aria-haspopup="true">Enjoykids</span>
+          <span class="nav-link nav-dropdown-trigger" id="enjoykidsTrigger" aria-haspopup="true">Enjoykids by Shooters</span>
           <div class="nav-dropdown-menu" role="menu">
             <button type="button" class="nav-dropdown-item" data-page="summer-camp" role="menuitem">Summer camp</button>
             <button type="button" class="nav-dropdown-item" data-page="paidika-parti" role="menuitem">Παιδικά πάρτι</button>
@@ -1354,7 +1537,7 @@
     <button type="button" class="mobile-nav-link active" data-page="taytotita">Ταυτότητα</button>
     <button type="button" class="mobile-nav-link" data-page="akadimia">Ακαδημία</button>
     <div class="mobile-dropdown" id="mobileEnjoykids">
-      <button type="button" class="mobile-dropdown-trigger" id="mobileEnjoykidsBtn" aria-expanded="false">Enjoykids</button>
+      <button type="button" class="mobile-dropdown-trigger" id="mobileEnjoykidsBtn" aria-expanded="false">Enjoykids by Shooters</button>
       <div class="mobile-submenu">
         <button type="button" class="mobile-sub-link" data-page="summer-camp">Summer camp</button>
         <button type="button" class="mobile-sub-link" data-page="paidika-parti">Παιδικά πάρτι</button>
@@ -1400,6 +1583,10 @@
       <div class="enjoykids-bg" aria-hidden="true"></div>
       <div class="enjoykids-layout">
         <div class="enjoykids-content">
+          <div class="enjoykids-hero">
+            <span class="enjoykids-brand">Enjoykids by Shooters</span>
+            <h2 class="enjoykids-title">Summer Camp</h2>
+          </div>
           <p>Ένα μοναδικό καλοκαιρινό πρόγραμμα σχεδιασμένο για παιδιά ηλικίας 4-14 ετών, που προσφέρει έναν ιδανικό συνδυασμό αθλητικών, εκπαιδευτικών και δημιουργικών δραστηριοτήτων. Στόχος μας είναι να χαρίσουμε στα παιδιά ένα καλοκαίρι γεμάτο δράση, γνώση και χαρά, μέσα από ένα ασφαλές και οργανωμένο περιβάλλον, όπου μπορούν να εξερευνήσουν τα ταλέντα τους, να αναπτύξουν νέες δεξιότητες και να δημιουργήσουν δυνατές φιλίες.</p>
           <p>Με εξειδικευμένους εκπαιδευτές, σύγχρονες εγκαταστάσεις και ένα πλούσιο πρόγραμμα που περιλαμβάνει αθλήματα, παιχνίδια, τέχνες, επιστημονικά πειράματα και ψυχαγωγικές δραστηριότητες, το Enjoykids εγγυάται μια εμπειρία που θα μείνει αξέχαστη σε κάθε παιδί! Δώσε στο παιδί σου την ευκαιρία να ζήσει ένα καλοκαίρι γεμάτο ενέργεια, χαμόγελα και αξέχαστες στιγμές. Κλείσε θέση τώρα και ετοιμαστείτε για ένα καλοκαίρι γεμάτο περιπέτεια. Μια εμπειρία που θα θυμούνται για πάντα!</p>
         </div>
@@ -1411,6 +1598,10 @@
       <div class="enjoykids-bg" aria-hidden="true"></div>
       <div class="enjoykids-layout">
         <div class="enjoykids-content">
+          <div class="enjoykids-hero">
+            <span class="enjoykids-brand">Enjoykids by Shooters</span>
+            <h2 class="enjoykids-title">Παιδικά Πάρτι</h2>
+          </div>
           <p>Ψάχνετε τον ιδανικό χώρο για να οργανώσετε το πιο αξέχαστο πάρτι για το παιδί σας; Στο EnjoyCamp, δημιουργούμε μοναδικές στιγμές γεμάτες παιχνίδι, διασκέδαση και δράση σε έναν ασφαλή και οργανωμένο χώρο, ιδανικό για κάθε περίσταση!</p>
           <h3 class="enjoykids-subtitle">Τι προσφέρουμε;</h3>
           <ul class="enjoykids-list">
@@ -1431,6 +1622,10 @@
       <div class="enjoykids-bg" aria-hidden="true"></div>
       <div class="enjoykids-layout">
         <div class="enjoykids-content">
+          <div class="enjoykids-hero">
+            <span class="enjoykids-brand">Enjoykids by Shooters</span>
+            <h2 class="enjoykids-title">Σχολικές Εκδρομές</h2>
+          </div>
           <p>Το Enjoykids είναι ο ιδανικός προορισμός για σχολικές εκδρομές που συνδυάζουν τη μάθηση, την κίνηση και τη διασκέδαση! Σχεδιασμένο για μαθητές όλων των ηλικιών, το πρόγραμμά μας προσφέρει ένα ασφαλές και συναρπαστικό περιβάλλον, όπου τα παιδιά μπορούν να συμμετάσχουν σε αθλητικές και ψυχαγωγικές δραστηριότητες, προσαρμοσμένες στις ανάγκες κάθε σχολικής ομάδας.</p>
           <h3 class="enjoykids-subtitle">Τι προσφέρουμε;</h3>
           <ul class="enjoykids-list">
@@ -1758,6 +1953,47 @@
           cell.style.removeProperty('--my');
         });
       });
+    })();
+  </script>
+
+  <script>
+    // Luxury layer: start animations after the splash screen + scroll progress bar
+    (function () {
+      const root = document.documentElement;
+      const ready = () => root.classList.add('lux-ready');
+
+      if (!document.getElementById('splashScreen')) {
+        ready();
+      } else {
+        const observer = new MutationObserver(() => {
+          if (!document.getElementById('splashScreen')) {
+            ready();
+            observer.disconnect();
+          }
+        });
+        observer.observe(document.body, { childList: true });
+      }
+
+      const bar = document.createElement('div');
+      bar.className = 'lux-progress';
+      document.body.appendChild(bar);
+
+      let ticking = false;
+      const update = () => {
+        const max = root.scrollHeight - window.innerHeight;
+        const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+        bar.style.transform = 'scaleX(' + progress + ')';
+        ticking = false;
+      };
+      const request = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      };
+      window.addEventListener('scroll', request, { passive: true });
+      window.addEventListener('resize', request);
+      document.addEventListener('click', () => setTimeout(request, 50));
     })();
   </script>
 </body>
