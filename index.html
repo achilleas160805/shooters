@@ -1569,88 +1569,133 @@
     }
 
     /* ============================================================
-       ENJOYKIDS PERFORMANCE + LUXURY CARD (new)
-       - No blur/backdrop/animated photo on the fixed background
-       - Editorial cream card with gold double frame & corner details
+       ENJOYKIDS — NO PHOTOS / MINIMAL ELEGANT / SVG ORNAMENTS
        ============================================================ */
 
-    /* Replace heavy animated blurred photo with a static graded image
-       and a cheap, GPU-only gradient sheen. */
-    .enjoykids-bg::before {
-      inset: 0;
-      filter: none;
-      opacity: 0.9;
-      transform: none;
-      animation: none;
-      background-blend-mode: multiply;
-      background-color: #6E5A32;
-    }
-
-    .enjoykids-bg::after {
+    /* Kill the photo layer completely; replace with calm cream-gold wash */
+    .enjoykids-bg {
       background:
-        radial-gradient(ellipse 80% 70% at 85% 8%, rgba(255, 196, 105, 0.42), rgba(255, 170, 80, 0.14) 45%, transparent 72%),
-        linear-gradient(180deg, rgba(255, 160, 70, 0.08) 0%, rgba(40, 25, 8, 0.14) 45%, rgba(10, 20, 12, 0.72) 100%);
+        radial-gradient(120% 90% at 50% 0%, #FBF7EE 0%, #F2ECDF 42%, #E7DFCD 100%);
+      background-blend-mode: normal;
     }
 
-    .enjoykids-bokeh {
-      opacity: 0.55;
+    .enjoykids-bg::before,
+    .enjoykids-bg::after {
+      display: none;
+      content: none;
+      animation: none;
     }
 
+    /* Same for bokeh: remove it */
+    .enjoykids-bokeh,
     .enjoykids-bokeh::before,
     .enjoykids-bokeh::after {
+      display: none;
+      content: none;
       animation: none;
-      inset: 0;
     }
 
-    /* Refined editorial card */
+    /* Page layout stays identical, no fixed layers → zero repaint cost */
+    #page-summer-camp,
+    #page-paidika-parti,
+    #page-sxolikes-ekdromes {
+      background:
+        radial-gradient(120% 90% at 50% 0%, #FBF7EE 0%, #F2ECDF 42%, #E7DFCD 100%);
+    }
+
+    .enjoykids-layout {
+      min-height: calc(100vh - var(--header-h));
+      padding: 0 24px 96px;
+    }
+
+    /* Hero: minimal, no shadow, gold hairline + small SVG mark */
+    .enjoykids-hero {
+      position: relative;
+      min-height: 42vh;
+      padding: 56px 0 40px;
+      color: var(--green);
+      text-shadow: none;
+      justify-content: center;
+    }
+
+    .enjoykids-brand {
+      color: var(--gold);
+      letter-spacing: 0.32em;
+      font-size: 12px;
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .enjoykids-brand::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    .enjoykids-title {
+      font-size: clamp(36px, 6vw, 72px);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--green);
+    }
+
+    .enjoykids-hero::after {
+      background: linear-gradient(90deg, var(--gold), rgba(184, 151, 90, 0));
+      width: 120px;
+      height: 1px;
+      margin-top: 26px;
+    }
+
+    /* Card: minimal editorial, double gold hairline, corner ornaments */
     .enjoykids-layout .enjoykids-content {
       position: relative;
-      padding: 76px 84px;
+      padding: 72px 80px 76px;
       background:
         radial-gradient(120% 80% at 0% 0%, rgba(184, 151, 90, 0.07), transparent 55%),
         radial-gradient(120% 80% at 100% 100%, rgba(184, 151, 90, 0.06), transparent 55%),
         var(--cream);
-      box-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.65) inset,
-        0 30px 70px rgba(12, 18, 9, 0.32),
-        0 2px 0 rgba(184, 151, 90, 0.35);
       border: 1px solid rgba(184, 151, 90, 0.55);
       outline: 1px solid rgba(184, 151, 90, 0.18);
       outline-offset: 6px;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.65) inset,
+        0 30px 70px rgba(12, 18, 9, 0.10),
+        0 2px 0 rgba(184, 151, 90, 0.35);
+      color: #223c2d;
+      transition: box-shadow 0.5s var(--ease-120hz), transform 0.5s var(--ease-120hz);
     }
 
-    /* Thin gold corner marks on the card */
+    /* Corner gold marks */
     .enjoykids-layout .enjoykids-content::before,
     .enjoykids-layout .enjoykids-content::after {
       content: "";
       position: absolute;
-      width: 54px;
-      height: 54px;
+      width: 46px;
+      height: 46px;
       border: 1px solid var(--gold);
       pointer-events: none;
       opacity: 0.85;
     }
     .enjoykids-layout .enjoykids-content::before {
-      top: 14px;
-      left: 14px;
-      border-right: 0;
-      border-bottom: 0;
+      top: 14px; left: 14px;
+      border-right: 0; border-bottom: 0;
     }
     .enjoykids-layout .enjoykids-content::after {
-      bottom: 14px;
-      right: 14px;
-      border-left: 0;
-      border-top: 0;
+      bottom: 14px; right: 14px;
+      border-left: 0; border-top: 0;
     }
 
-    /* Lead paragraph */
+    /* First paragraph lead style */
     .enjoykids-layout .enjoykids-content > p:first-child {
-      position: relative;
       font-size: 21px;
       line-height: 1.8;
       letter-spacing: 0.005em;
-      color: #223c2d;
-      padding-bottom: 6px;
+      color: #1e3527;
+      padding-bottom: 8px;
     }
 
     .enjoykids-layout .enjoykids-content > p {
@@ -1658,7 +1703,7 @@
       text-wrap: pretty;
     }
 
-    /* Left column label: gold rather than plain green */
+    /* Subtitles: gold, letter-spaced, with SVG marker via ::before */
     .enjoykids-layout .enjoykids-subtitle {
       color: var(--gold);
       font-size: 13px;
@@ -1678,21 +1723,35 @@
     }
 
     .enjoykids-layout .enjoykids-list li {
-      padding: 20px 0 20px 34px;
+      padding: 20px 0 20px 38px;
       border-bottom: 1px solid rgba(207, 200, 184, 0.75);
       color: #2b4636;
       line-height: 1.7;
+      transition: transform 0.45s var(--ease-120hz), color 0.45s var(--ease-120hz);
     }
 
+    /* Diamond bullet: thin ring, not a filled dot */
     .enjoykids-layout .enjoykids-list li::before {
       content: "";
       left: 4px;
       top: 26px;
-      width: 7px;
-      height: 7px;
-      background-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(184, 151, 90, 0.15);
+      width: 9px;
+      height: 9px;
+      background: transparent;
+      border: 1px solid var(--gold);
       transform: rotate(45deg);
+      box-shadow: none;
+      transition: background-color 0.45s var(--ease-120hz), transform 0.45s var(--ease-120hz);
+    }
+
+    .enjoykids-layout .enjoykids-list li:hover {
+      transform: translate3d(6px, 0, 0);
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .enjoykids-layout .enjoykids-list li:hover::before {
+      background: var(--gold);
     }
 
     .enjoykids-layout .enjoykids-list li strong {
@@ -1710,6 +1769,15 @@
 
     /* Mobile card refinements */
     @media (max-width: 900px) {
+      .enjoykids-layout {
+        padding: 0 12px 112px;
+      }
+
+      .enjoykids-hero {
+        min-height: 34vh;
+        padding: 32px 10px 26px;
+      }
+
       .enjoykids-layout .enjoykids-content {
         padding: 40px 24px;
         border: 1px solid rgba(184, 151, 90, 0.5);
@@ -1734,12 +1802,123 @@
       }
 
       .enjoykids-layout .enjoykids-list li {
-        padding: 16px 0 16px 26px;
+        padding: 16px 0 16px 28px;
       }
 
       .enjoykids-layout .enjoykids-list li::before {
         top: 22px;
       }
+    }
+
+    /* ============================================================
+       SVG ICONS — minimal line style (like weather/UI icon set)
+       ============================================================ */
+    .ej-icon {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      vertical-align: -0.125em;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* Each subtitle gets a tiny inline SVG via a decorative marker
+       (we use a pseudo element with a data-URI, so no markup changes) */
+    .enjoykids-layout .enjoykids-subtitle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .enjoykids-layout .enjoykids-subtitle::before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8975A' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg>");
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+
+    /* Hero brand: tiny compass/star mark */
+    .enjoykids-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .enjoykids-brand::before {
+      content: "";
+      width: 16px;
+      height: 16px;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8975A' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v18M3 12h18'/><circle cx='12' cy='12' r='4'/></svg>");
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      flex-shrink: 0;
+    }
+
+    /* Remove the old ::before dash that we replaced */
+    .enjoykids-brand::after {
+      display: none;
+      content: none;
+    }
+
+    /* List bullet: small SVG diamond-ring via pseudo element override */
+    .enjoykids-layout .enjoykids-list li::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      left: 2px;
+      top: 24px;
+      background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8975A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3l9 9-9 9-9-9 9-9z'/></svg>") center/contain no-repeat;
+      border: 0;
+      transform: none;
+      box-shadow: none;
+      transition: transform 0.45s var(--ease-120hz), opacity 0.45s var(--ease-120hz);
+      opacity: 0.95;
+    }
+
+    .enjoykids-layout .enjoykids-list li:hover::before {
+      background-color: transparent;
+      transform: scale(1.15);
+      opacity: 1;
+    }
+
+    /* Lead paragraph: subtle gold rule after it */
+    .enjoykids-layout .enjoykids-content > p:first-child::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 1px;
+      margin-top: 22px;
+      background: linear-gradient(90deg, var(--gold), rgba(184, 151, 90, 0));
+    }
+
+    /* Focused state for interactive affordance */
+    .enjoykids-layout .enjoykids-list li:focus-within {
+      color: #183326;
+    }
+
+    /* Keep reveal stagger intact but remove heavy will-change on list items */
+    .enjoykids-list li {
+      will-change: auto;
+    }
+
+    /* Very small entrance for card ornaments (smooth, cheap) */
+    .page.visible .enjoykids-layout .enjoykids-content::before,
+    .page.visible .enjoykids-layout .enjoykids-content::after {
+      animation: ejCornerIn 0.9s var(--ease-120hz) 0.35s both;
+    }
+    @keyframes ejCornerIn {
+      from { opacity: 0; transform: scale(0.85); }
+      to   { opacity: 0.85; transform: scale(1); }
     }
   </style>
 </head>
