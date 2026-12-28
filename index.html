@@ -691,7 +691,7 @@
 
     /* Enjoykids Subpages Content & 120Hz Smooth Animations */
     .enjoykids-content {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 16px 16px 32px;
       font-size: 19px;
@@ -830,7 +830,7 @@
 
     /* ============================================================
        ENJOYKIDS BACKGROUNDS (summer-camp, paidika-parti, sxolikes-ekdromes)
-       Full-bleed image + soft vignette + white bold text
+       Crisp Background + Soft Edge Vignette (No image blur)
        ============================================================ */
     #page-summer-camp,
     #page-paidika-parti,
@@ -867,16 +867,19 @@
       pointer-events: none;
     }
 
+    /* Summer Camp: Υπαίθριο αθλητικό καμπ, δράση & φύση (απρόσωπο, ρεαλιστικό) */
     #page-summer-camp .enjoykids-bg {
-      background-image: url('shoot4.jpg');
+      background-image: url('https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=2000&q=85');
     }
 
+    /* Παιδικά Πάρτι: Γιορτινή υπαίθρια ατμόσφαιρα, μπαλόνια, χαρά (απρόσωπο, premium) */
     #page-paidika-parti .enjoykids-bg {
-      background-image: url('shoot5.jpg');
+      background-image: url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=2000&q=85');
     }
 
+    /* Σχολικές Εκδρομές: Εξερεύνηση στη φύση & ομαδικότητα (απρόσωπο, φυσικό περιβάλλον) */
     #page-sxolikes-ekdromes .enjoykids-bg {
-      background-image: url('shoot3.jpg');
+      background-image: url('https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=2000&q=85');
     }
 
     /* Wrap the existing content so it sits above the background */
@@ -892,10 +895,19 @@
       justify-content: center;
     }
 
-    /* White bold text over the background */
+    /* ============================================================
+       PREMIUM GLASSMORPHISM: ΘΟΛΩΣΗ ΜΟΝΟ ΣΤΗΝ ΠΕΡΙΟΧΗ ΤΟΥ ΚΕΙΜΕΝΟΥ
+       ============================================================ */
     #page-summer-camp .enjoykids-content,
     #page-paidika-parti .enjoykids-content,
     #page-sxolikes-ekdromes .enjoykids-content {
+      background: rgba(18, 38, 28, 0.62);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: clamp(28px, 4vw, 44px) clamp(22px, 3.5vw, 40px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
       color: #FFFFFF;
       font-weight: 700;
       text-shadow:
@@ -946,7 +958,7 @@
 
     #page-paidika-parti .enjoykids-list li:hover,
     #page-sxolikes-ekdromes .enjoykids-list li:hover {
-      background-color: rgba(24, 51, 38, 0.28);
+      background-color: rgba(24, 51, 38, 0.38);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
 
@@ -1219,7 +1231,7 @@
       .enjoykids-content {
         font-size: 16px;
         line-height: 1.7;
-        padding: 8px 4px 24px;
+        padding: 24px 18px;
       }
 
       .enjoykids-list li {
